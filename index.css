@@ -28,8 +28,6 @@ html {
     --text-color: #26384B;
     --muted-color: #718096;
     --border-color: #DCE6F0;
-
-    /* HERO BACKGROUND: one consistent color */
     --hero-background: #DCEBFA;
 }
 
@@ -126,16 +124,9 @@ a {
     display: flex;
     align-items: center;
     padding: 0 8%;
-
-    /* Same color across the entire hero */
     background: var(--hero-background);
-
     overflow: hidden;
 }
-
-/* =====================================
-   3.1 HERO TEXT CONTENT
-===================================== */
 
 .hero-content {
     width: 52%;
@@ -176,9 +167,9 @@ a {
 }
 
 
-/* =====================================
-   3.2 HERO BUTTONS
-===================================== */
+/* =========================================
+   3.1 HERO BUTTONS
+========================================= */
 
 .primary-btn,
 .secondary-btn {
@@ -210,19 +201,16 @@ a {
 }
 
 
-/* =====================================
-   3.3 HERO SLIDESHOW
-   Covers 75% of the hero section
-===================================== */
+/* =========================================
+   3.2 HERO SLIDESHOW
+========================================= */
 
 .hero-visual {
     position: absolute;
     top: 0;
     right: 0;
-
     width: 75%;
     height: 100%;
-
     overflow: hidden;
     z-index: 1;
 }
@@ -230,35 +218,22 @@ a {
 .hero-slideshow {
     position: absolute;
     inset: 0;
-
     width: 100%;
     height: 100%;
-
     overflow: hidden;
-
-    /* Same color as the hero background */
     background: var(--hero-background);
-
     border: none;
     border-radius: 0;
     box-shadow: none;
 }
 
-
-/* =====================================
-   INDIVIDUAL SLIDES
-===================================== */
-
 .slide {
     position: absolute;
     inset: 0;
-
     width: 100%;
     height: 100%;
-
     opacity: 0;
     visibility: hidden;
-
     transition:
         opacity 1.5s ease-in-out,
         visibility 1.5s ease-in-out;
@@ -269,35 +244,24 @@ a {
     visibility: visible;
 }
 
-
-/* =====================================
-   SLIDESHOW IMAGES
-   75% opacity = 25% transparency
-===================================== */
-
 .slide img {
     display: block;
-
     width: 100%;
     height: 100%;
-
     object-fit: cover;
     object-position: center;
-
     opacity: 0.75;
 }
 
 
-/* =====================================
-   3.4 GRADIENT TRANSITION
-   Uses the exact hero background color
-===================================== */
+/* =========================================
+   3.3 HERO GRADIENT TRANSITION
+========================================= */
 
 .hero-slideshow::after {
     content: "";
     position: absolute;
     inset: 0;
-
     z-index: 2;
     pointer-events: none;
 
@@ -314,19 +278,16 @@ a {
 }
 
 
-/* =====================================
-   3.5 SLIDESHOW INDICATORS
-===================================== */
+/* =========================================
+   3.4 SLIDESHOW INDICATORS
+========================================= */
 
 .slide-indicators {
     position: absolute;
     z-index: 5;
-
     bottom: 30px;
     left: 50%;
-
     transform: translateX(-50%);
-
     display: flex;
     align-items: center;
     gap: 10px;
@@ -335,11 +296,8 @@ a {
 .indicator {
     width: 9px;
     height: 9px;
-
     border-radius: 20px;
-
     background: rgba(255, 255, 255, 0.75);
-
     transition: all 0.4s ease;
 }
 
@@ -373,9 +331,9 @@ a {
 }
 
 
-/* =====================================
+/* =========================================
    5. ABOUT / UNDERSTANDING BSEMC
-===================================== */
+========================================= */
 
 .BSEMC-section {
     padding: 90px 8%;
@@ -387,7 +345,6 @@ a {
     grid-template-columns: 1.2fr 0.8fr;
     align-items: center;
     gap: 55px;
-
     max-width: 1200px;
     margin: auto;
 }
@@ -424,15 +381,13 @@ a {
 
 
 /* =========================================
-   ABOUT SECTION IMAGES
+   5.1 ABOUT SECTION IMAGES
 ========================================= */
 
-/* Mobile image is hidden on desktop */
 .BSEMC-mobile-image {
     display: none;
 }
 
-/* Desktop image */
 .BSEMC-image img {
     width: 100%;
     height: 447px;
@@ -442,67 +397,29 @@ a {
     transform: translateY(52px);
 }
 
-
 .BSEMC-label,
 .BSEMC-content h2 {
     text-align: center;
 }
 
 
-/* =====================================
-   6. opportunities / FEATURE CARDS
-===================================== */
+/* =========================================
+   6. JOB OPPORTUNITIES / FEATURE CARDS
+========================================= */
 
 .services-container {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 25px;
-
     max-width: 1200px;
     margin: 45px auto 0;
 }
 
 .service-card {
     background: #FFFFFF;
-    padding: 30px 25px;
-
-    border: 1px solid var(--border-color);
-    border-radius: 14px;
-
-    transition: 0.3s ease;
-}
-
-.service-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 30px rgba(36, 85, 138, 0.12);
-    border-color: var(--primary-blue);
-}
-
-/* =========================================
-   JOB OPPORTUNITY CARD IMAGES
-========================================= */
-
-.job-image {
-    width: 100%;
-    height: 200px;
-
-    display: block;
-    object-fit: cover;
-    object-position: center;
-
-    border-radius: 10px;
-    margin-bottom: 20px;
-
-    transition: transform 0.4s ease;
-}
-
-.service-card {
-    background: #FFFFFF;
     padding: 20px;
-
     border: 1px solid var(--border-color);
     border-radius: 14px;
-
     overflow: hidden;
     transition: 0.3s ease;
 }
@@ -513,20 +430,19 @@ a {
     border-color: var(--primary-blue);
 }
 
+.job-image {
+    width: 100%;
+    height: 200px;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    transition: transform 0.4s ease;
+}
+
 .service-card:hover .job-image {
     transform: scale(1.03);
-}
-
-.service-card h3 {
-    color: var(--dark-blue);
-    font-size: 19px;
-    margin-bottom: 12px;
-}
-
-.service-card p {
-    color: var(--muted-color);
-    font-size: 14px;
-    line-height: 1.8;
 }
 
 .service-card h3 {
@@ -582,202 +498,116 @@ a {
 
 
 /* =========================================
-   9. TABLET RESPONSIVE DESIGN
+   9. TABLET AND SMALL LAPTOP LAYOUT
 ========================================= */
 
 @media (max-width: 1000px) {
-
     .services-container {
         grid-template-columns: repeat(2, 1fr);
     }
-
 }
 
 
-@media (max-width: 850px) {
+/* =========================================
+   9.1 TABLET NAVIGATION
+   Hamburger menu: 651px - 850px
+========================================= */
 
-    /* Header */
+@media (min-width: 651px) and (max-width: 850px) {
+
     .header {
         padding: 15px 5%;
     }
 
-    /* Hero layout */
-    .hero {
-        min-height: auto;
-
+    .menu-toggle {
         display: flex;
         flex-direction: column;
-
-        align-items: center;
-        text-align: center;
-
-        padding: 55px 5% 0;
-        gap: 20px;
-
-        background: var(--hero-background);
-    }
-
-    .hero-content {
-        width: 100%;
-        max-width: 650px;
-        padding: 25px 0 35px;
-    }
-
-    .hero-description {
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .hero-buttons {
         justify-content: center;
-    }
-
-    /* Slideshow below the text */
-    .hero-visual {
+        align-items: center;
+        gap: 6px;
+        width: 42px;
+        height: 42px;
+        padding: 8px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
         position: relative;
-
-        top: auto;
-        right: auto;
-
-        width: 100%;
-        height: 400px;
-        min-height: 400px;
-
-        margin: 0;
+        z-index: 1002;
     }
 
-    /* Mobile gradient uses the same background color */
-    .hero-slideshow::after {
-        background: linear-gradient(
-            180deg,
-            var(--hero-background) 0%,
-            rgba(220, 235, 250, 0.85) 12%,
-            rgba(220, 235, 250, 0.45) 28%,
-            transparent 55%
-        );
-    }
-
-    /* General sections */
-    .section {
-        padding: 70px 5%;
-    }
-
-    /* About section */
-    
-/* =========================================
-   ABOUT SECTION - MOBILE LAYOUT
-========================================= */
-
-    .BSEMC-container {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .BSEMC-content {
-        width: 100%;
-    }
-
-    /* Hide the desktop image */
-    .BSEMC-image {
-        display: none;
-    }
-
-    /* Show image immediately below the heading */
-    .BSEMC-mobile-image {
+    .menu-toggle span {
         display: block;
-        width: 100%;
-        margin: 0 0 25px;
+        width: 27px;
+        height: 3px;
+        border-radius: 5px;
+        background: var(--dark-blue);
+        transition:
+            transform 0.35s ease,
+            opacity 0.25s ease,
+            width 0.35s ease;
     }
 
-    .BSEMC-mobile-image img {
-        display: block;
-        width: 100%;
-        height: 280px;
-        object-fit: cover;
-        object-position: center;
-        border-radius: 0px;
-        box-shadow: 0 8px 24px rgba(36, 85, 138, 0.12);
+    .menu-toggle.active span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
     }
 
-    .BSEMC-content h2 {
-        font-size: 30px;
-        margin-bottom: 20px;
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+        width: 0;
     }
 
-}
-
-
-/* =========================================
-   10. MOBILE RESPONSIVE DESIGN
-========================================= */
-
-@media (max-width: 650px) {
-
-    /* Mobile menu button */
-    .menu-toggle {
-        display: block;
+    .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
     }
 
-    /* Mobile navigation */
     .navbar {
-        display: none;
-
+        display: flex;
         position: absolute;
-        top: 75px;
+        top: 100%;
         left: 0;
-
         width: 100%;
-        padding: 20px;
-
+        padding: 20px 5%;
         background: var(--surface-color);
-
         flex-direction: column;
         align-items: stretch;
         gap: 18px;
-
         box-shadow: 0 8px 15px rgba(36, 85, 138, 0.08);
+        z-index: 1001;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-12px);
+        transition:
+            opacity 0.3s ease,
+            transform 0.3s ease,
+            visibility 0.3s ease;
     }
 
     .navbar.show {
-        display: flex;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .navbar .nav-link {
+        display: block;
+        padding: 8px 0;
     }
 
     .navbar .login-link {
+        display: block;
         text-align: center;
     }
 
-    /* Feature cards */
-    .services-container {
-        grid-template-columns: 1fr;
+    .navbar .login-link[hidden] {
+        display: none;
     }
-
-    /* Section headings */
-    .section-heading h2,
-    .contact h2 {
-        font-size: 29px;
-    }
-
-    /* Hero heading */
-    .hero h1 {
-        font-size: 39px;
-    }
-
-    /* Hero slideshow */
-    .hero-visual {
-        height: 320px;
-        min-height: 320px;
-    }
-
-    /* About image */
-    .BSEMC-image img {
-        height: 250px;
-    }
-
 }
 
 
 /* =========================================
-   MOBILE HERO SLIDESHOW
+   9.2 TABLET HERO AND ABOUT LAYOUT
 ========================================= */
 
 @media (max-width: 850px) {
@@ -808,9 +638,10 @@ a {
         justify-content: center;
     }
 
-    /* Full-width slideshow */
     .hero-visual {
         position: relative;
+        top: auto;
+        right: auto;
         width: calc(100% + 10vw);
         height: 420px;
         min-height: 420px;
@@ -826,8 +657,6 @@ a {
         height: 100%;
     }
 
-    /* Fill the entire slideshow area
-    This is the tablet slideshow area */
     .slide img {
         width: 100%;
         height: 100%;
@@ -837,7 +666,6 @@ a {
         opacity: 0.75;
     }
 
-    /* Keep a subtle transition at the top */
     .hero-slideshow::after {
         background: linear-gradient(
             180deg,
@@ -847,31 +675,169 @@ a {
             transparent 35%
         );
     }
+
+    .section {
+        padding: 70px 5%;
+    }
+
+    .BSEMC-container {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .BSEMC-content {
+        width: 100%;
+    }
+
+    .BSEMC-image {
+        display: none;
+    }
+
+    .BSEMC-mobile-image {
+        display: block;
+        width: 100%;
+        margin: 0 0 25px;
+    }
+
+    .BSEMC-mobile-image img {
+        display: block;
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 0;
+        box-shadow: 0 8px 24px rgba(36, 85, 138, 0.12);
+    }
+
+    .BSEMC-content h2 {
+        font-size: 30px;
+        margin-bottom: 20px;
+    }
 }
 
 
 /* =========================================
-   SMALL MOBILE SCREENS
+   10. MOBILE RESPONSIVE DESIGN
 ========================================= */
 
 @media (max-width: 650px) {
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        width: 42px;
+        height: 42px;
+        padding: 8px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        position: relative;
+        z-index: 1002;
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 27px;
+        height: 3px;
+        border-radius: 5px;
+        background: var(--dark-blue);
+        transition:
+            transform 0.35s ease,
+            opacity 0.25s ease,
+            width 0.35s ease;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+        width: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+
+    .navbar {
+        display: flex;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 20px 5%;
+        background: var(--surface-color);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+        box-shadow: 0 8px 15px rgba(36, 85, 138, 0.08);
+        z-index: 1001;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-12px);
+        transition:
+            opacity 0.3s ease,
+            transform 0.3s ease,
+            visibility 0.3s ease;
+    }
+
+    .navbar.show {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .navbar .nav-link {
+        display: block;
+        padding: 8px 0;
+    }
+
+    .navbar .login-link {
+        display: block;
+        text-align: center;
+    }
+
+    .navbar .login-link[hidden] {
+        display: none;
+    }
+
+    .services-container {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2,
+    .contact h2 {
+        font-size: 29px;
+    }
 
     .hero h1 {
         font-size: 39px;
     }
 
     .hero-visual {
-        width: calc(100% + 10vw);
         height: 350px;
         min-height: 350px;
-        margin-left: -5vw;
-        margin-right: -5vw;
     }
 
-    .slide img {
-        object-fit: cover;
-        object-position: center;
-        opacity: 0.75;
+    .BSEMC-image img {
+        height: 250px;
     }
+}
 
+
+/* =========================================
+   11. REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-toggle span,
+    .navbar {
+        transition: none !important;
+    }
 }

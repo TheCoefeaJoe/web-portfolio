@@ -32,6 +32,10 @@ body {
    2. NAVIGATION
 ========================================= */
 
+.logo span {
+    color: var(--orange);
+}
+
 .profile-navbar {
     background: var(--surface-color);
     padding: 20px 7%;

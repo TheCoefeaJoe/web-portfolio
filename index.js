@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", function () {
 
     /* =====================================
@@ -22,23 +23,70 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================
-       2. MOBILE NAVIGATION
+       2. RESPONSIVE NAVIGATION
+       Desktop: Above 850px
+       Tablet: 651px - 850px
+       Mobile: 650px and below
     ====================================== */
 
     const menuToggle = document.getElementById("menuToggle");
     const navbar = document.getElementById("navbar");
 
+    const responsiveMenu = window.matchMedia("(max-width: 850px)");
+
+    function closeMenu() {
+        if (!menuToggle || !navbar) return;
+
+        menuToggle.classList.remove("active");
+        navbar.classList.remove("show");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
+    }
+
+    function updateNavigation() {
+        if (!responsiveMenu.matches) {
+            closeMenu();
+        }
+    }
+
     if (menuToggle && navbar) {
 
+        // Open and close the navigation menu.
         menuToggle.addEventListener("click", function () {
-            navbar.classList.toggle("show");
+
+            const isOpen = menuToggle.classList.toggle("active");
+
+            navbar.classList.toggle("show", isOpen);
+
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation" : "Open navigation"
+            );
         });
 
-        document.querySelectorAll(".navbar a").forEach(function (link) {
-            link.addEventListener("click", function () {
-                navbar.classList.remove("show");
-            });
+        // Close menu when a navigation link is clicked.
+        navbar.querySelectorAll("a").forEach(function (link) {
+
+            link.addEventListener("click", closeMenu);
+
         });
+
+        // Close menu when Escape is pressed.
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+                closeMenu();
+            }
+
+        });
+
+        // Reset menu when returning to desktop width.
+        responsiveMenu.addEventListener("change", updateNavigation);
+
+        window.addEventListener("resize", updateNavigation);
     }
 
 
@@ -57,6 +105,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
             this.classList.add("active");
+
         });
 
     });
@@ -67,10 +116,12 @@ document.addEventListener("DOMContentLoaded", function () {
     ====================================== */
 
     const slides = document.querySelectorAll(".hero-slideshow .slide");
-    const indicators = document.querySelectorAll(".slide-indicators .indicator");
+
+    const indicators = document.querySelectorAll(
+        ".slide-indicators .indicator"
+    );
 
     let currentSlide = 0;
-    let slideshowTimer;
 
     function showSlide(index) {
 
@@ -102,8 +153,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         showSlide(currentSlide);
 
-        // Change image every 4 seconds
-        slideshowTimer = setInterval(nextSlide, 4000);
+        // Change image every 4 seconds.
+        window.setInterval(nextSlide, 4000);
 
     }
 
@@ -117,5 +168,12 @@ document.addEventListener("DOMContentLoaded", function () {
     if (currentYear) {
         currentYear.textContent = new Date().getFullYear();
     }
+
+
+    /* =====================================
+       6. INITIAL RESPONSIVE CHECK
+    ====================================== */
+
+    updateNavigation();
 
 });
