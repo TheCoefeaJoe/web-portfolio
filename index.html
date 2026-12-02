@@ -3,6 +3,7 @@
 <html lang="en">
 
 <head>
+    <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") === "dark" ? "dark" : "light");</script>
     <!-- =====================================
          1. PAGE SETTINGS
     ====================================== -->
@@ -47,9 +48,9 @@
 
             <a href="#home" class="nav-link active">Home</a>
             <a href="#BSEMC" class="nav-link">BSEMC</a>
-            <a href="gallery.html" class="nav-link">Gallery</a>
             <a href="#services" class="nav-link">Job Opportunities</a>
-            <a href="#contact" class="nav-link">Contact</a>
+            <a href="#contact" class="nav-link">Apply EMC</a>
+            <a href="gallery.html" class="nav-link">Gallery</a>
 
             <!-- Account Navigation -->
             <a href="login_page.html" id="loginLink" class="login-link">
@@ -59,7 +60,10 @@
             <a href="profile.html" id="profileLink" class="login-link" hidden>
                 My Profile
             </a>
-
+            <button id="themeToggle" class="theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark mode">
+                🌙
+            </button>
+            
         </nav>
     </header>
 
@@ -301,17 +305,17 @@
                 <p class="eyebrow">GET IN TOUCH</p>
 
                 <!-- EDIT: Contact Heading -->
-                <h2>Have Questions?</h2>
+                <h2>Ready to Start Your BSEMC Journey?</h2>
 
                 <!-- EDIT: Contact Description -->
                 <p>
-                    We'd be happy to hear from you. Contact us for more
-                    information about our website.
+                    Take the first step toward a future in creativity,
+                    technology, and digital entertainment.
                 </p>
 
-                <!-- EDIT: Contact Email Address -->
-                <a href="mailto:hello@example.com" class="primary-btn">
-                    Contact Us
+                <!-- CONTACT PAGE LINK -->
+                <a href="get_emc.html" class="primary-btn">
+                    Click here
                 </a>
 
             </div>
@@ -324,13 +328,36 @@
     <!-- =====================================
          4. FOOTER SECTION
     ====================================== -->
+
+ 
     <footer class="footer">
 
-        <!-- EDIT: Website Name / Copyright -->
-        <p>
-            © <span id="currentYear"></span>
-            MyWebsite. All rights reserved.
-        </p>
+        <div class="footer-container">
+
+            <div>
+                <h3>Why <span>EMC?</span></h3>
+                <p>Creativity, Technology, and Digital Entertainment.</p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html#home">Home</a>
+                <a href="index.html#BSEMC">BSEMC</a>
+                <a href="gallery.html">Gallery</a>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <a href="mailto:your-email@example.com">
+                    your-email@example.com
+                </a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © <span id="currentYear"></span> Why EMC? All rights reserved.
+        </div>
 
     </footer>
 
@@ -340,5 +367,6 @@
     ====================================== -->
     <script src="index.js"></script>
 
+    <script src="theme.js"></script>
 </body>
 </html>

@@ -1,39 +1,370 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+    <!-- =====================================
+         1. PAGE SETTINGS
+    ====================================== -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BSEMC | Create Your Future</title>
-    <link rel="stylesheet" href="styles.css">
+
+    <!-- EDIT: Website Browser Title -->
+    <title>MyWebsite | Welcome</title>
+
+    <!-- CSS FILE -->
+    <link rel="stylesheet" href="index.css">
 </head>
+
 <body>
 
-    <nav class="navbar">
-        <h2>BSEMC<span>.</span></h2>
-        <div class="nav-links">
-            <a href="#">Home</a>
-            <a href="#about">About</a>
-            <a href="#careers">Careers</a>
+    <!-- =====================================
+         2. HEADER / WEBSITE NAVIGATION
+    ====================================== -->
+    <header class="header">
+
+        <!-- EDIT: Website Logo / Name -->
+        <a href="#home" class="logo">
+            Why    <span>EMC?</span>
+        </a>
+
+        <!-- MOBILE MENU BUTTON: Three lines animate into an X -->
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="navbar"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Navigation Links -->
+        <nav class="navbar" id="navbar">
+
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#BSEMC" class="nav-link">BSEMC</a>
+            <a href="#services" class="nav-link">Job Opportunities</a>
+            <a href="#contact" class="nav-link">Apply EMC</a>
+            <a href="gallery.html" class="nav-link">Gallery</a>
+
+            <!-- Account Navigation -->
+            <a href="login_page.html" id="loginLink" class="login-link">
+                Sign In
+            </a>
+
+            <a href="profile.html" id="profileLink" class="login-link" hidden>
+                My Profile
+            </a>
+            <button id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode">
+                🌙
+            </button>
+            
+        </nav>
+    </header>
+
+    <!-- =====================================
+         3. MAIN WEBSITE CONTENT
+    ====================================== -->
+    <main>
+
+    <!-- =====================================
+        3.1 HERO SECTION / HOMEPAGE BANNER
+    ====================================== -->
+    <section class="hero" id="home">
+
+        <!-- LEFT SIDE: HERO TEXT -->
+        <div class="hero-content">
+
+            <p class="eyebrow">WELCOME TO Why EMC?</p>
+
+            <h1>
+                <span>Draw.</span>
+                <span>Rig.</span>
+                <br>
+                Render.
+                Repeat.
+            </h1>
+
+            <p class="hero-description">
+                The world where stories come to life and games are born.
+                <br>
+                Bachelor of Science in Entertainment and Multimedia Computing
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#BSEMC" class="primary-btn">
+                    Explore More
+                </a>
+
+                <a href="register_page.html"
+                class="secondary-btn"
+                id="registerLink">
+                    Create Account
+                </a>
+
+            </div>
+
         </div>
-    </nav>
 
-    <section class="hero">
-        <p class="tagline">CREATIVITY MEETS TECHNOLOGY</p>
+        <!-- RIGHT SIDE: FULL-HEIGHT IMAGE SLIDESHOW -->
+        <div class="hero-visual">
 
-        <h1>
-            CREATE.<br>
-            DESIGN.<br>
-            <span>INNOVATE.</span>
-        </h1>
+            <div class="hero-slideshow">
 
-        <p class="description">
-            Explore the world of animation, game development,
-            digital arts, and multimedia technology.
-        </p>
+                <!-- SLIDE 1 -->
+                <div class="slide active">
+                    <img src="bsemc-slide1.jpg"
+                        alt="Students creating digital artwork">
+                </div>
 
-        <a href="#about" class="btn">Explore BSEMC</a>
+                <!-- SLIDE 2 -->
+                <div class="slide">
+                    <img src="bsemc-slide2.jpg"
+                        alt="BSEMC students">
+                </div>
+
+                <!-- SLIDE 3 -->
+                <div class="slide">
+                    <img src="bsemc-slide3.jpg"
+                        alt="Students working in a computer laboratory">
+                </div>
+
+                <!-- SLIDE 4 -->
+                <div class="slide">
+                    <img src="bsemc-slide4.jpg"
+                        alt="Students working on digital media">
+                </div>
+
+
+            </div>
+
+        </div>
+
     </section>
+
+ 
+    <!-- =====================================
+        ABOUT / UNDERSTANDING BSEMC SECTION
+    ====================================== -->
+    <section class="BSEMC-section" id="BSEMC">
+
+        <div class="BSEMC-container">
+
+            <!-- LEFT: Article Content -->
+            <div class="BSEMC-content">
+
+                <p class="BSEMC-label">ABOUT THE PROGRAM</p>
+
+                <!-- EDIT: Section Title -->
+                <h2>Understanding <span>BSEMC</span></h2>
+
+                <!-- MOBILE IMAGE: Appears below the heading -->
+                <div class="BSEMC-mobile-image">
+                    <img src="bsemc-about.jpg"
+                        alt="Entertainment and multimedia computing">
+                </div>
+
+                <!-- EDIT: Article Paragraph 1 -->
+                <p>
+                    Bachelor of Science in Entertainment and Multimedia Computing (BSEMC)
+                    is a four-year college degree program that focuses on the development
+                    of digital entertainment and multimedia content. It combines technology,
+                    creativity, and artistic skills to prepare students for careers in the
+                    digital and entertainment industries. The program introduces students
+                    to computer programming, graphic design, animation, game development,
+                    digital arts, and multimedia production.
+                </p>
+
+                <!-- EDIT: Article Paragraph 2 -->
+                <p>
+                    BSEMC helps students develop the knowledge and practical skills needed
+                    to create interactive digital content, such as video games, animations,
+                    websites, digital illustrations, and multimedia applications. Students
+                    learn how to use different software, programming languages, and creative
+                    tools to transform their ideas into digital products. It also encourages
+                    creativity, critical thinking, problem-solving, and teamwork through
+                    hands-on projects and activities.
+                </p>
+
+                <!-- EDIT: Article Paragraph 3 -->
+                <p>
+                    The importance of BSEMC is that it prepares students for opportunities
+                    in the growing entertainment and technology industries. Graduates can
+                    pursue careers as game developers, animators, multimedia artists, graphic
+                    designers, web developers, and digital content creators. Through this
+                    program, students can use their creativity and technical knowledge to develop
+                    innovative digital experiences, contribute to the creative industry, and
+                    build opportunities for entrepreneurship and professional growth.
+                </p>
+
+            </div>
+
+            <!-- DESKTOP IMAGE: Appears on the right -->
+            <div class="BSEMC-image">
+                <img src="bsemc-about.jpg"
+                    alt="Entertainment and multimedia computing">
+            </div>
+
+        </div>
+
+    </section>
+
+
+        <!-- =====================================
+            JOB OPPORTUNITIES
+        ====================================== -->
+        <section class="services section" id="services">
+
+            <!-- opportunity HEADING -->
+            <div class="section-heading">
+
+                <!-- <p class="eyebrow">Job Opportunities</p> -->
+
+                <!-- EDIT: opportunity Heading -->
+                <h2>
+                    <span>Four Major</span> Job Opportunities:
+                </h2>
+
+                <!-- EDIT: opportunity Introduction -->
+                <p>
+                    Careers in the Entertainment, Technology, 
+                    Gaming, and Multimedia Industries.
+                </p>
+
+            </div>
+
+            <!-- opportunity / FEATURE CARDS -->
+            <div class="services-container">
+
+                <!-- FEATURE 1 -->
+                <div class="service-card">
+                    <img src="game-developer.jpg"
+                        alt="Game Developer"
+                        class="job-image">
+
+                    <h3>Game Developer</h3>
+                    <p>
+                        Designs, develops, and programs video games for
+                        computers, mobile devices, and gaming consoles.
+                    </p>
+                </div>
+
+                <!-- FEATURE 2 -->
+                <div class="service-card">
+                    <img src="animator.jpg"
+                        alt="Animator"
+                        class="job-image">
+
+                    <h3>Animator</h3>
+                    <p>
+                        Creates 2D and 3D animations for movies,
+                        television, advertisements, and video games.
+                    </p>
+                </div>
+
+                <!-- FEATURE 3 -->
+                <div class="service-card">
+                    <img src="graphic-designer.jpg"
+                        alt="Graphic Designer"
+                        class="job-image">
+                    <h3>Graphic Designer</h3>
+                    <p>
+                        Designs visual materials such as logos, posters, 
+                        advertisements, illustrations, and digital graphics.
+                    </p>
+                </div>
+
+                <!-- FEATURE 4 -->
+                <div class="service-card">
+                    <img src="multimedia-artist.jpg"
+                        alt="Multimedia Artist"
+                        class="job-image">
+                    <h3>Multimedia Artist</h3>
+                    <p>
+                        Produces digital content by combining images, videos, 
+                        animations, audio, and other multimedia elements.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+        <!-- =====================================
+             3.4 CONTACT SECTION
+        ====================================== -->
+        <section class="contact section" id="contact">
+
+            <div class="contact-content">
+
+                <p class="eyebrow">GET IN TOUCH</p>
+
+                <!-- EDIT: Contact Heading -->
+                <h2>Ready to Start Your BSEMC Journey?</h2>
+
+                <!-- EDIT: Contact Description -->
+                <p>
+                    Take the first step toward a future in creativity,
+                    technology, and digital entertainment.
+                </p>
+
+                <!-- CONTACT PAGE LINK -->
+                <a href="get_emc.html" class="primary-btn">
+                    Click here
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         4. FOOTER SECTION
+    ====================================== -->
+
+ 
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div>
+                <h3>Why <span>EMC?</span></h3>
+                <p>Creativity, Technology, and Digital Entertainment.</p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html#home">Home</a>
+                <a href="index.html#BSEMC">BSEMC</a>
+                <a href="gallery.html">Gallery</a>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <a href="mailto:your-email@example.com">
+                    your-email@example.com
+                </a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © <span id="currentYear"></span> Why EMC? All rights reserved.
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================
+         5. JAVASCRIPT FILE
+    ====================================== -->
+    <script src="index.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,187 @@
+
+/* =========================================
+   1. GLOBAL STYLES
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+:root {
+    --bg-color: #F3F8FF;
+    --surface-color: #FFFFFF;
+    --soft-blue: #DCEBFA;
+    --primary-blue: #6BA5DF;
+    --dark-blue: #24558A;
+    --orange: #FFAD66;
+    --text-color: #26384B;
+    --muted-color: #718096;
+    --border-color: #DCE6F0;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #F3F8FF, #DCEBFA);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =========================================
+   2. REGISTER CONTAINER
+========================================= */
+
+.register-container {
+    width: 100%;
+    padding: 20px;
+}
+
+.register-box {
+    width: 100%;
+    max-width: 430px;
+    margin: auto;
+    padding: 35px;
+    background: var(--surface-color);
+    border-radius: 15px;
+    border-top: 5px solid var(--orange);
+    box-shadow: 0 10px 30px rgba(36, 85, 138, 0.12);
+}
+
+/* =========================================
+   3. REGISTER HEADER
+========================================= */
+
+.register-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.register-header h1 {
+    color: var(--dark-blue);
+    margin-bottom: 10px;
+}
+
+.register-header p {
+    color: var(--muted-color);
+    font-size: 14px;
+}
+
+/* =========================================
+   4. FORM INPUTS
+========================================= */
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-color);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 7px;
+    outline: none;
+    background: #FFFFFF;
+    color: var(--text-color);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(107, 165, 223, 0.15);
+}
+
+.form-group input::placeholder {
+    color: #A0AEC0;
+}
+
+/* =========================================
+   5. TERMS AND CONDITIONS
+========================================= */
+
+.form-options {
+    margin: 20px 0;
+    font-size: 13px;
+    color: var(--muted-color);
+}
+
+.form-options input {
+    margin-right: 5px;
+    accent-color: var(--dark-blue);
+}
+
+/* =========================================
+   6. REGISTER BUTTON
+========================================= */
+
+.register-button {
+    width: 100%;
+    padding: 13px;
+    background: var(--dark-blue);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-button:hover {
+    background: #183F6B;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   7. FEEDBACK MESSAGE
+========================================= */
+
+#message {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* =========================================
+   8. REGISTER FOOTER
+========================================= */
+
+.register-footer {
+    margin-top: 25px;
+    text-align: center;
+    color: var(--muted-color);
+    font-size: 14px;
+}
+
+.register-footer a {
+    color: var(--dark-blue);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.register-footer a:hover {
+    color: #183F6B;
+    text-decoration: underline;
+}
+
+/* =========================================
+   9. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 480px) {
+    .register-box {
+        padding: 25px 20px;
+    }
+}

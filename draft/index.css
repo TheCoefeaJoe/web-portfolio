@@ -1,0 +1,946 @@
+
+/* =========================================
+   1. GLOBAL STYLES
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+#home {
+    scroll-margin-top: 75px;
+}
+
+:root {
+    --bg-color: #F3F8FF;
+    --surface-color: #FFFFFF;
+    --soft-blue: #DCEBFA;
+    --primary-blue: #6BA5DF;
+    --dark-blue: #24558A;
+    --orange: #FFAD66;
+    --text-color: #26384B;
+    --muted-color: #718096;
+    --border-color: #DCE6F0;
+    --hero-background: #DCEBFA;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================================
+   2. HEADER AND NAVIGATION
+========================================= */
+
+.header {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px 8%;
+    background: var(--surface-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 12px rgba(36, 85, 138, 0.06);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--dark-blue);
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-link {
+    color: var(--muted-color);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--dark-blue);
+}
+
+.login-link {
+    background: var(--dark-blue);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 7px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.login-link:hover {
+    background: #183F6B;
+}
+
+.login-link[hidden] {
+    display: none;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--dark-blue);
+    font-size: 26px;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   3. HERO SECTION
+========================================= */
+
+.hero {
+    min-height: 85vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    background: var(--hero-background);
+    overflow: hidden;
+}
+
+.hero-content {
+    width: 52%;
+    max-width: 650px;
+    padding: 80px 0;
+    position: relative;
+    z-index: 3;
+}
+
+.eyebrow {
+    color: var(--dark-blue);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--primary-blue);
+}
+
+.hero-description {
+    color: var(--muted-color);
+    max-width: 500px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+
+/* =========================================
+   3.1 HERO BUTTONS
+========================================= */
+
+.primary-btn,
+.secondary-btn {
+    display: inline-block;
+    padding: 13px 24px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background: var(--dark-blue);
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #183F6B;
+    transform: translateY(-3px);
+}
+
+.secondary-btn {
+    border: 1px solid var(--dark-blue);
+    color: var(--dark-blue);
+}
+
+.secondary-btn:hover {
+    background: var(--soft-blue);
+}
+
+
+/* =========================================
+   3.2 HERO SLIDESHOW
+========================================= */
+
+.hero-visual {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 75%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.hero-slideshow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--hero-background);
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 1.5s ease-in-out,
+        visibility 1.5s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.75;
+}
+
+
+/* =========================================
+   3.3 HERO GRADIENT TRANSITION
+========================================= */
+
+.hero-slideshow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        var(--hero-background) 0%,
+        rgba(220, 235, 250, 0.98) 10%,
+        rgba(220, 235, 250, 0.85) 22%,
+        rgba(220, 235, 250, 0.60) 38%,
+        rgba(220, 235, 250, 0.30) 55%,
+        rgba(220, 235, 250, 0.10) 72%,
+        transparent 90%
+    );
+}
+
+
+/* =========================================
+   3.4 SLIDESHOW INDICATORS
+========================================= */
+
+.slide-indicators {
+    position: absolute;
+    z-index: 5;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.indicator {
+    width: 9px;
+    height: 9px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.75);
+    transition: all 0.4s ease;
+}
+
+.indicator.active {
+    width: 25px;
+    background: var(--orange);
+}
+
+
+/* =========================================
+   4. GENERAL SECTIONS
+========================================= */
+
+.section {
+    padding: 135px 8%;
+}
+
+.section-heading {
+    max-width: 650px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.section-heading > p:last-child {
+    color: var(--muted-color);
+}
+
+
+/* =========================================
+   5. ABOUT / UNDERSTANDING BSEMC
+========================================= */
+
+.BSEMC-section {
+    padding: 90px 8%;
+    background: #FFFFFF;
+}
+
+.BSEMC-container {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 55px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.BSEMC-content {
+    width: 100%;
+}
+
+.BSEMC-label {
+    color: var(--orange);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.BSEMC-content h2 {
+    color: var(--dark-blue);
+    font-size: 36px;
+    margin-bottom: 25px;
+}
+
+.BSEMC-content h2 span {
+    color: var(--orange);
+}
+
+.BSEMC-content p:not(.BSEMC-label) {
+    color: var(--muted-color);
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+    text-align: justify;
+}
+
+
+/* =========================================
+   5.1 ABOUT SECTION IMAGES
+========================================= */
+
+.BSEMC-mobile-image {
+    display: none;
+}
+
+.BSEMC-image img {
+    width: 100%;
+    height: 447px;
+    object-fit: cover;
+    border-radius: 0;
+    box-shadow: 0 10px 30px rgba(36, 85, 138, 0.12);
+    transform: translateY(52px);
+}
+
+.BSEMC-label,
+.BSEMC-content h2 {
+    text-align: center;
+}
+
+
+/* =========================================
+   6. JOB OPPORTUNITIES / FEATURE CARDS
+========================================= */
+
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: 45px auto 0;
+}
+
+.service-card {
+    background: #FFFFFF;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(36, 85, 138, 0.12);
+    border-color: var(--primary-blue);
+}
+
+.job-image {
+    width: 100%;
+    height: 200px;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    transition: transform 0.4s ease;
+}
+
+.service-card:hover .job-image {
+    transform: scale(1.03);
+}
+
+.service-card h3 {
+    color: var(--dark-blue);
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: var(--muted-color);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   7. CONTACT SECTION
+========================================= */
+.contact {
+    background:
+        linear-gradient(
+            rgba(220, 235, 250, 0.75),
+            rgba(220, 235, 250, 0.75)
+        ),
+        url("tele.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    text-align: center;
+}
+
+.contact-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.contact h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+    color: var(--dark-blue);
+}
+
+.contact-content > p:not(.eyebrow) {
+    color: var(--muted-color);
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   8. FOOTER
+========================================= */
+
+
+.footer {
+    background: var(--dark-blue);
+    color: white;
+    padding: 40px 8% 18px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 30px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.footer h3 span {
+    color: var(--orange);
+}
+
+.footer p,
+.footer a {
+    color: #DCEBFA;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.footer a {
+    display: block;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: var(--orange);
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    margin-top: 25px;
+    padding-top: 15px;
+    font-size: 12px;
+}
+
+@media (max-width: 650px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+
+/* =========================================
+   9. TABLET AND SMALL LAPTOP LAYOUT
+========================================= */
+
+@media (max-width: 1000px) {
+    .services-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* =========================================
+   9.1 TABLET NAVIGATION
+   Hamburger menu: 651px - 850px
+========================================= */
+
+@media (min-width: 651px) and (max-width: 850px) {
+
+    .header {
+        padding: 15px 5%;
+    }
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        width: 42px;
+        height: 42px;
+        padding: 8px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        position: relative;
+        z-index: 1002;
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 27px;
+        height: 3px;
+        border-radius: 5px;
+        background: var(--dark-blue);
+        transition:
+            transform 0.35s ease,
+            opacity 0.25s ease,
+            width 0.35s ease;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+        width: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+
+    .navbar {
+        display: flex;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 20px 5%;
+        background: var(--surface-color);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+        box-shadow: 0 8px 15px rgba(36, 85, 138, 0.08);
+        z-index: 1001;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-12px);
+        transition:
+            opacity 0.3s ease,
+            transform 0.3s ease,
+            visibility 0.3s ease;
+    }
+
+    .navbar.show {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .navbar .nav-link {
+        display: block;
+        padding: 8px 0;
+    }
+
+    .navbar .login-link {
+        display: block;
+        text-align: center;
+    }
+
+    .navbar .login-link[hidden] {
+        display: none;
+    }
+}
+
+
+/* =========================================
+   9.2 TABLET HERO AND ABOUT LAYOUT
+========================================= */
+
+@media (max-width: 850px) {
+
+    .hero {
+        min-height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 55px 5% 0;
+        gap: 20px;
+        background: var(--hero-background);
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 650px;
+        padding: 25px 0 35px;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: calc(100% + 10vw);
+        height: 420px;
+        min-height: 420px;
+        margin-left: -5vw;
+        margin-right: -5vw;
+        overflow: hidden;
+    }
+
+    .hero-slideshow {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .slide img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        object-position: center;
+        opacity: 0.75;
+    }
+
+    .hero-slideshow::after {
+        background: linear-gradient(
+            180deg,
+            var(--hero-background) 0%,
+            rgba(220, 235, 250, 0.65) 8%,
+            rgba(220, 235, 250, 0.15) 20%,
+            transparent 35%
+        );
+    }
+
+    .section {
+        padding: 70px 5%;
+    }
+
+    .BSEMC-container {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .BSEMC-content {
+        width: 100%;
+    }
+
+    .BSEMC-image {
+        display: none;
+    }
+
+    .BSEMC-mobile-image {
+        display: block;
+        width: 100%;
+        margin: 0 0 25px;
+    }
+
+    .BSEMC-mobile-image img {
+        display: block;
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 0;
+        box-shadow: 0 8px 24px rgba(36, 85, 138, 0.12);
+    }
+
+    .BSEMC-content h2 {
+        font-size: 30px;
+        margin-bottom: 20px;
+    }
+}
+
+
+/* =========================================
+   10. MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 650px) {
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 6px;
+        width: 42px;
+        height: 42px;
+        padding: 8px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        position: relative;
+        z-index: 1002;
+    }
+
+    .menu-toggle span {
+        display: block;
+        width: 27px;
+        height: 3px;
+        border-radius: 5px;
+        background: var(--dark-blue);
+        transition:
+            transform 0.35s ease,
+            opacity 0.25s ease,
+            width 0.35s ease;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+        width: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+
+    .navbar {
+        display: flex;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 20px 5%;
+        background: var(--surface-color);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+        box-shadow: 0 8px 15px rgba(36, 85, 138, 0.08);
+        z-index: 1001;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-12px);
+        transition:
+            opacity 0.3s ease,
+            transform 0.3s ease,
+            visibility 0.3s ease;
+    }
+
+    .navbar.show {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .navbar .nav-link {
+        display: block;
+        padding: 8px 0;
+    }
+
+    .navbar .login-link {
+        display: block;
+        text-align: center;
+    }
+
+    .navbar .login-link[hidden] {
+        display: none;
+    }
+
+    .services-container {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2,
+    .contact h2 {
+        font-size: 29px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .hero-visual {
+        height: 350px;
+        min-height: 350px;
+    }
+
+    .BSEMC-image img {
+        height: 250px;
+    }
+}
+
+
+/* =========================================
+   11. REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-toggle span,
+    .navbar {
+        transition: none !important;
+    }
+}
+
+/* DARK MODE */
+body.dark-mode {
+    --bg-color: #101827;
+    --surface-color: #1B293B;
+    --soft-blue: #263B55;
+    --primary-blue: #6BA5DF;
+    --dark-blue: #0B1422;
+    --orange: #FFAD66;
+    --text-color: #F3F7FC;
+    --muted-color: #AAB8C9;
+    --border-color: #34465C;
+    --hero-background: #1B293B;
+
+    background: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Smooth theme transition */
+body,
+header,
+section,
+footer,
+.card,
+.navbar,
+.contact,
+.school-card {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Toggle button */
+.theme-toggle {
+    background: var(--soft-blue);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    cursor: pointer;
+    margin-left: 12px;
+}
+
+.theme-toggle:hover {
+    background: var(--orange);
+    transform: rotate(15deg);
+}

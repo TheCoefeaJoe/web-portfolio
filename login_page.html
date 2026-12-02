@@ -3,6 +3,7 @@
 <html lang="en">
 
 <head>
+    <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") === "dark" ? "dark" : "light");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -22,7 +23,8 @@
             <header class="login-header">
                 <h1>Welcome Back!</h1>
                 <p>Please login to your account.</p>
-            </header>
+                <button class="theme-toggle account-theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark mode">🌙</button>
+        </header>
 
             <!-- Login Form -->
             <form id="loginForm">
@@ -84,5 +86,6 @@
     <!-- External JavaScript -->
     <script src="login_page.js"></script>
 
+    <script src="theme.js"></script>
 </body>
 </html>

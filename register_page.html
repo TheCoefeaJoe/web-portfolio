@@ -3,6 +3,7 @@
 <html lang="en">
 
 <head>
+    <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") === "dark" ? "dark" : "light");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -21,7 +22,8 @@
             <header class="register-header">
                 <h1>Create Account</h1>
                 <p>Sign up to get started.</p>
-            </header>
+                <button class="theme-toggle account-theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark mode">🌙</button>
+        </header>
 
             <!-- Registration Form -->
             <form id="registerForm">
@@ -109,5 +111,6 @@
 
     <script src="register_page.js"></script>
 
+    <script src="theme.js"></script>
 </body>
 </html>

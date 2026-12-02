@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", function () {
 
     /* =====================================
@@ -176,4 +175,30 @@ document.addEventListener("DOMContentLoaded", function () {
 
     updateNavigation();
 
+    /* =====================================
+   ACTIVATE BSEMC NAVIGATION
+   When Explore More is clicked
+===================================== */
+
+const exploreButton = document.querySelector(
+    '.hero-buttons a[href="#BSEMC"]'
+);
+
+const bsemcNavLink = document.querySelector(
+    '.navbar .nav-link[href="#BSEMC"]'
+);
+
+    if (exploreButton && bsemcNavLink) {
+
+        exploreButton.addEventListener("click", function () {
+
+            navLinks.forEach(function (link) {
+                link.classList.remove("active");
+            });
+
+            bsemcNavLink.classList.add("active");
+
+        });
+
+    }
 });

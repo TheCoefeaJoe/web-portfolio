@@ -1,0 +1,765 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") === "dark" ? "dark" : "light");</script>
+
+    <script>
+    if (localStorage.getItem("theme") === "dark") {
+        document.documentElement.classList.add("dark-mode");
+    }
+    </script>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Schools Offering BSEMC | Why EMC?</title>
+
+    <link rel="stylesheet" href="index.css">
+
+    <style>
+        /* =====================================
+           1. PAGE INTRODUCTION
+        ====================================== */
+
+        .schools-hero {
+            background: var(--hero-background);
+            text-align: center;
+            padding: 85px 8% 70px;
+        }
+
+        .schools-hero h1 {
+            color: var(--dark-blue);
+            font-size: clamp(35px, 5vw, 52px);
+            margin-bottom: 15px;
+        }
+
+        .schools-hero h1 span {
+            color: var(--orange);
+        }
+
+        .schools-hero p {
+            max-width: 680px;
+            margin: auto;
+            color: var(--muted-color);
+            font-size: 15px;
+        }
+
+
+        /* =====================================
+           2. SCHOOL LIST SECTION
+        ====================================== */
+
+        .schools-section {
+            padding: 80px 8%;
+            background: var(--bg-color);
+        }
+
+        .schools-heading {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 45px;
+        }
+
+        .schools-heading h2 {
+            color: var(--dark-blue);
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .schools-heading p {
+            color: var(--muted-color);
+            font-size: 15px;
+        }
+
+
+        /* =====================================
+           3. SCHOOL CARDS
+        ====================================== */
+
+        .schools-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .school-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: 0.35s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .school-card:hover {
+            transform: translateY(-9px);
+            box-shadow: 0 15px 35px rgba(36, 85, 138, 0.15);
+            border-color: var(--primary-blue);
+        }
+
+        /* School image / visual placeholder */
+
+        .school-image {
+            height: 190px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(
+                135deg,
+                var(--dark-blue),
+                var(--primary-blue)
+            );
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .school-image::before {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+        }
+
+        .school-image span {
+            font-size: 48px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            z-index: 1;
+        }
+
+        .school-card-content {
+            padding: 23px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .school-tag {
+            display: inline-block;
+            width: fit-content;
+            background: var(--soft-blue);
+            color: var(--dark-blue);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .school-card h3 {
+            color: var(--dark-blue);
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .school-card p {
+            color: var(--muted-color);
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+
+        .school-location {
+            color: var(--muted-color);
+            font-size: 13px;
+            margin-top: auto;
+            margin-bottom: 18px;
+        }
+
+        .school-button {
+            display: inline-block;
+            text-align: center;
+            background: var(--dark-blue);
+            color: white;
+            padding: 11px 18px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .school-button:hover {
+            background: var(--orange);
+            color: var(--dark-blue);
+        }
+
+
+        /* =====================================
+           4. INFORMATION NOTE
+        ====================================== */
+
+        .schools-note {
+            max-width: 900px;
+            margin: 45px auto 0;
+            padding: 20px;
+            background: var(--surface-color);
+            border-left: 4px solid var(--orange);
+            border-radius: 8px;
+        }
+
+        .schools-note p {
+            color: var(--muted-color);
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+
+        /* =====================================
+           5. TABLET RESPONSIVE DESIGN
+        ====================================== */
+
+        @media (max-width: 850px) {
+
+            .schools-hero {
+                padding: 70px 5% 55px;
+            }
+
+            .schools-section {
+                padding: 65px 5%;
+            }
+
+            .schools-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+
+        /* =====================================
+           6. MOBILE RESPONSIVE DESIGN
+        ====================================== */
+
+        @media (max-width: 650px) {
+
+            .schools-hero {
+                padding: 55px 5%;
+            }
+
+            .schools-section {
+                padding: 50px 5%;
+            }
+
+            .schools-grid {
+                grid-template-columns: 1fr;
+                gap: 22px;
+            }
+
+            .schools-heading h2 {
+                font-size: 27px;
+            }
+
+            .school-image {
+                height: 210px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- =====================================
+         1. HEADER / NAVIGATION
+    ====================================== -->
+
+    <header class="header">
+
+        <a href="index.html#home" class="logo">
+            Why <span>EMC?</span>
+        </a>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="navbar">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+        <nav class="navbar" id="navbar">
+
+            <a href="index.html#home" class="nav-link">Home</a>
+
+            <a href="login_page.html" id="loginLink" class="login-link">
+                Sign In
+            </a>
+
+            <a href="profile.html" id="profileLink"
+                class="login-link" hidden>
+                My Profile
+            </a>
+
+            <button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark mode">🌙</button>
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================
+         2. HERO SECTION
+    ====================================== -->
+
+    <section class="schools-hero">
+
+        <p class="eyebrow">EXPLORE YOUR OPTIONS</p>
+
+        <h1>
+            Schools Offering <span>BSEMC</span>
+        </h1>
+
+        <p>
+            Discover colleges and universities in the Philippines
+            that list the Bachelor of Science in Entertainment and
+            Multimedia Computing program. Find a school where you
+            can develop your creativity and technical skills.
+        </p>
+
+    </section>
+
+
+    <!-- =====================================
+         3. SCHOOL CARDS
+    ====================================== -->
+
+    <section class="schools-section">
+
+        <div class="schools-heading">
+
+            <h2>Find Your Future School</h2>
+
+            <p>
+                Explore these institutions and visit their official
+                websites to learn more about their BSEMC programs.
+            </p>
+
+        </div>
+
+
+        <div class="schools-grid">
+
+
+            <!-- SCHOOL 1 -->
+
+            <div class="school-card">
+
+                <div class="school-image">
+                    <span>JMC</span>
+                </div>
+
+                <div class="school-card-content">
+
+                    <span class="school-tag">Davao City</span>
+
+                    <h3>Jose Maria College</h3>
+
+                    <p>
+                        Offers a Bachelor of Science in Entertainment
+                        and Multimedia Computing, covering digital
+                        entertainment, game development, animation,
+                        and interactive media.
+                    </p>
+
+                    <p class="school-location">
+                        📍 Davao City, Philippines
+                    </p>
+
+                    <a
+                        href="https://jmc.edu.ph/bsemc/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="school-button">
+
+                        Visit Official Website
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SCHOOL 2 -->
+
+            <div class="school-card">
+
+                <div class="school-image">
+                    <span>MCM</span>
+                </div>
+
+                <div class="school-card-content">
+
+                    <span class="school-tag">Davao City</span>
+
+                    <h3>Mapúa Malayan Colleges Mindanao</h3>
+
+                    <p>
+                        Offers BSEMC specializing in Game Development,
+                        combining creative and technical skills
+                        for digital game production.
+                    </p>
+
+                    <p class="school-location">
+                        📍 Davao City, Philippines
+                    </p>
+
+                    <a
+                        href="https://mcm.edu.ph/programs/college/college-of-computer-and-information-science/entertainment-and-multimedia-computing/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="school-button">
+
+                        Visit Official Website
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SCHOOL 3 -->
+
+            <div class="school-card">
+
+                <div class="school-image">
+                    <span>UPH</span>
+                </div>
+
+                <div class="school-card-content">
+
+                    <span class="school-tag">Roxas City</span>
+
+                    <h3>University of Perpetual Help System Laguna – Pueblo de Panay</h3>
+
+                    <p>
+                        Lists a BSEMC program focused on digital
+                        media, animation, game development,
+                        and interactive technologies.
+                    </p>
+
+                    <p class="school-location">
+                        📍 Pueblo de Panay, Roxas City, Philippines
+                    </p>
+
+                    <a
+                        href="https://pueblodepanay.uphsl.edu.ph/academic-programs/bachelor-of-science-in-entertainment-and-multimedia-computing/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="school-button">
+
+                        Visit Official Website
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SCHOOL 4 -->
+
+            <div class="school-card">
+
+                <div class="school-image">
+                    <span>UE</span>
+                </div>
+
+                <div class="school-card-content">
+
+                    <span class="school-tag">Manila</span>
+
+                    <h3>University of the East</h3>
+
+                    <p>
+                        Offers BSEMC with specializations in
+                        Game Development and Digital Animation.
+                    </p>
+
+                    <p class="school-location">
+                        📍 Manila, Philippines
+                    </p>
+
+                    <a
+                        href="https://www.ue.edu.ph/mla/ccss-curricular-offerings/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="school-button">
+
+                        Visit Official Website
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SCHOOL 5 -->
+
+            <div class="school-card">
+
+                <div class="school-image">
+                    <span>HAU</span>
+                </div>
+
+                <div class="school-card-content">
+
+                    <span class="school-tag">Angeles City</span>
+
+                    <h3>Holy Angel University</h3>
+
+                    <p>
+                        Offers BSEMC with an area of specialization
+                        in Digital Animation, focusing on multimedia
+                        and animation production.
+                    </p>
+
+                    <p class="school-location">
+                        📍 Angeles City, Pampanga, Philippines
+                    </p>
+
+                    <a
+                        href="https://www.hau.edu.ph/programs/SoC/pdf/BSEMC_programdescription.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="school-button">
+
+                        View Program Details
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SCHOOL 6 -->
+
+            <div class="school-card">
+
+                <div class="school-image">
+                    <span>SPCF</span>
+                </div>
+
+                <div class="school-card-content">
+
+                    <span class="school-tag">Angeles City</span>
+
+                    <h3>Systems Plus College Foundation</h3>
+
+                    <p>
+                        Lists BSEMC specializations in Digital
+                        Animation and Game Development.
+                    </p>
+
+                    <p class="school-location">
+                        📍 Angeles City, Pampanga, Philippines
+                    </p>
+
+                    <a
+                        href="https://www.spcf.edu.ph/academics/program/bsemc"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="school-button">
+
+                        Visit Official Website
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SCHOOL 7 -->
+
+            <div class="school-card">
+
+                <div class="school-image">
+                    <span>CIIT</span>
+                </div>
+
+                <div class="school-card-content">
+
+                    <span class="school-tag">Quezon City</span>
+
+                    <h3>CIIT Philippines</h3>
+
+                    <p>
+                        Offers BSEMC with specializations in
+                        Gamification and Design, and Game Programming.
+                    </p>
+
+                    <p class="school-location">
+                        📍 Quezon City, Philippines
+                    </p>
+
+                    <a
+                        href="https://www.ciit.edu.ph/course/college-game-development/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="school-button">
+
+                        Visit Official Website
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SCHOOL 8 -->
+
+            <div class="school-card">
+
+                <div class="school-image">
+                    <span>PCU</span>
+                </div>
+
+                <div class="school-card-content">
+
+                    <span class="school-tag">Manila</span>
+
+                    <h3>Philippine Christian University</h3>
+
+                    <p>
+                        Lists BSEMC with specialization in
+                        Digital Animation under its College
+                        of Informatics programs.
+                    </p>
+
+                    <p class="school-location">
+                        📍 Manila, Philippines
+                    </p>
+
+                    <a
+                        href="https://pcu.edu.ph/undergraduate-programs/college-of-informatics/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="school-button">
+
+                        Visit Official Website
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SCHOOL 9 -->
+
+            <div class="school-card">
+
+                <div class="school-image">
+                    <span>GC</span>
+                </div>
+
+                <div class="school-card-content">
+
+                    <span class="school-tag">Olongapo City</span>
+
+                    <h3>Gordon College</h3>
+
+                    <p>
+                        Offers a Bachelor of Science in Entertainment
+                        and Multimedia Computing program through
+                        its College of Computer Studies.
+                    </p>
+
+                    <p class="school-location">
+                        📍 Olongapo City, Philippines
+                    </p>
+
+                    <a
+                        href="https://gordoncollege.edu.ph/ccs/program-offerings/bsemc/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="school-button">
+
+                        Visit Official Website
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             4. INFORMATION NOTE
+        ====================================== -->
+
+        <div class="schools-note">
+
+            <p>
+                <strong>Note:</strong> This is a sample list of
+                institutions whose official websites list BSEMC.
+                Program availability, admission requirements,
+                campus offerings, and enrollment schedules may change.
+                Contact each institution directly to confirm its
+                current admissions and course availability.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         5. FOOTER
+    ====================================== -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div>
+                <h3>Why <span>EMC?</span></h3>
+                <p>
+                    Creativity, Technology, and Digital Entertainment.
+                </p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="index.html#home">Home</a>
+                <a href="index.html#BSEMC">BSEMC</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="schools.html">Schools</a>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <a href="mailto:your-email@example.com">
+                    your-email@example.com
+                </a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © <span id="currentYear"></span>
+            Why EMC? All rights reserved.
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================
+         6. JAVASCRIPT
+    ====================================== -->
+
+    <script src="index.js"></script>
+
+    <script src="theme.js"></script>
+</body>
+</html>
