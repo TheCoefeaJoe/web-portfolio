@@ -4,14 +4,7 @@
 
 <head>
     <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") === "dark" ? "dark" : "light");</script>
-
-    <script>
-    if (localStorage.getItem("theme") === "dark") {
-        document.documentElement.classList.add("dark-mode");
-    }
-    </script>
-    
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Schools Offering BSEMC | Why EMC?</title>
@@ -273,6 +266,7 @@
     <header class="header">
 
         <a href="index.html#home" class="logo">
+            
             Why <span>EMC?</span>
         </a>
 
@@ -302,9 +296,17 @@
                 class="login-link" hidden>
                 My Profile
             </a>
-
-            <button class="theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark mode">🌙</button>
         </nav>
+
+        <!-- Dark Mode Button -->
+        <button
+            class="theme-toggle"
+            data-theme-toggle
+            type="button"
+            aria-label="Switch to dark mode">
+            🌙
+        </button>
+        
 
     </header>
 
@@ -739,9 +741,11 @@
 
             <div>
                 <h3>Contact</h3>
-                <a href="mailto:your-email@example.com">
-                    your-email@example.com
+                <a href="mailto:2601110920@student.buksu.edu.ph">
+                    2601110920@student.buksu.edu.ph
                 </a>
+                <a href="mailto:2601104714@student.buksu.edu.ph">
+                    2601104714@student.buksu.edu.ph
             </div>
 
         </div>

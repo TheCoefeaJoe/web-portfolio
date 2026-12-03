@@ -989,9 +989,25 @@ html[data-theme="dark"] .footer {
 }
 
 @media (max-width: 850px) {
-    .navbar .theme-toggle {
-        align-self: flex-start;
-        margin-top: 4px;
+    /* Keep the theme switch visible beside the hamburger, not inside the menu. */
+    .header {
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .header .logo {
+        margin-right: auto;
+    }
+
+    .header > .theme-toggle {
+        order: 2;
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+    .header > .menu-toggle {
+        order: 3;
+        flex-shrink: 0;
     }
 }
 
@@ -1000,5 +1016,21 @@ html[data-theme="dark"] .footer {
     html[data-theme] *::before,
     html[data-theme] *::after {
         transition-duration: .01ms !important;
+    }
+}
+@media (max-width: 850px) {
+    .header .logo {
+        margin-right: auto;
+    }
+
+    .header > .theme-toggle {
+        order: 2;
+        margin: 0;
+        flex-shrink: 0;
+    }
+
+    .header > .menu-toggle {
+        order: 3;
+        flex-shrink: 0;
     }
 }

@@ -29,20 +29,6 @@
             Why    <span>EMC?</span>
         </a>
 
-        <!-- MOBILE MENU BUTTON: Three lines animate into an X -->
-        <button
-            class="menu-toggle"
-            id="menuToggle"
-            type="button"
-            aria-label="Open navigation"
-            aria-expanded="false"
-            aria-controls="navbar"
-        >
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-
         <!-- Navigation Links -->
         <nav class="navbar" id="navbar">
 
@@ -60,11 +46,26 @@
             <a href="profile.html" id="profileLink" class="login-link" hidden>
                 My Profile
             </a>
-            <button id="themeToggle" class="theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark mode">
-                🌙
-            </button>
-            
         </nav>
+
+        <!-- Theme button stays visible outside the mobile/tablet menu -->
+        <button id="themeToggle" class="theme-toggle" data-theme-toggle type="button" aria-label="Switch to dark mode">
+            🌙
+        </button>
+
+        <!-- MOBILE/TABLET MENU BUTTON -->
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="navbar"
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
     </header>
 
     <!-- =====================================
@@ -314,7 +315,7 @@
                 </p>
 
                 <!-- CONTACT PAGE LINK -->
-                <a href="get_emc.html" class="primary-btn">
+                <a href="schools.html" class="primary-btn">
                     Click here
                 </a>
 
