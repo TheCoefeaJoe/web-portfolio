@@ -77,6 +77,7 @@
             gap: 25px;
             max-width: 1200px;
             margin: auto;
+            align-items: stretch;
         }
 
         .school-card {
@@ -85,8 +86,10 @@
             border-radius: 14px;
             overflow: hidden;
             transition: 0.35s ease;
+
             display: flex;
             flex-direction: column;
+            height: 100%;
         }
 
         .school-card:hover {
@@ -95,31 +98,29 @@
             border-color: var(--primary-blue);
         }
 
-        /* School image / visual placeholder */
+        /* image */
 
         .school-image {
+            width: 100%;
             height: 190px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(
-                135deg,
-                var(--dark-blue),
-                var(--primary-blue)
-            );
-            color: white;
-            position: relative;
             overflow: hidden;
+            position: relative;
+            background: var(--soft-blue);
         }
 
-        .school-image::before {
-            content: "";
-            position: absolute;
-            width: 180px;
-            height: 180px;
-            border: 1px solid rgba(255,255,255,0.2);
-            border-radius: 50%;
+        .school-image img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.4s ease;
         }
+
+        .school-card:hover .school-image img {
+            transform: scale(1.06);
+        }
+
 
         .school-image span {
             font-size: 48px;
@@ -134,6 +135,10 @@
             flex-direction: column;
             flex: 1;
         }
+
+        .school-card-content .school-button {
+            margin-top: auto;
+        }        
 
         .school-tag {
             display: inline-block;
@@ -190,15 +195,19 @@
         ====================================== */
 
         .schools-note {
+            width: 100%;
             max-width: 900px;
+            box-sizing: border-box;
             margin: 45px auto 0;
-            padding: 20px;
+            padding: 20px 25px;
             background: var(--surface-color);
             border-left: 4px solid var(--orange);
             border-radius: 8px;
+            text-align: center;
         }
 
         .schools-note p {
+            margin: 0;
             color: var(--muted-color);
             font-size: 13px;
             line-height: 1.8;
@@ -287,6 +296,10 @@
         <nav class="navbar" id="navbar">
 
             <a href="index.html#home" class="nav-link">Home</a>
+            <a href="index.html#about" class="nav-link">BSEMC</a>
+            <a href="index.html#service" class="nav-link">Job Opportunities</a>
+            <a href="schools.html" class="nav-link">Apply EMC</a>
+            <a href="gallery.html" class="nav-link">Gallery</a>
 
             <a href="login_page.html" id="loginLink" class="login-link">
                 Sign In
@@ -320,7 +333,7 @@
         <p class="eyebrow">EXPLORE YOUR OPTIONS</p>
 
         <h1>
-            Schools Offering <span>BSEMC</span>
+            Schools that Offer <span>BSEMC</span>
         </h1>
 
         <p>
@@ -353,30 +366,310 @@
 
         <div class="schools-grid">
 
-
-            <!-- SCHOOL 1 -->
+            <!-- AMA -->
 
             <div class="school-card">
 
                 <div class="school-image">
-                    <span>JMC</span>
+                    <img
+                        src="AMA.jpg"
+                        alt="AMA campus">
+                </div>
+
+                <div class="school-card-content">
+
+                    <span class="school-tag">Luzon, Visayas, Mindanao</span>
+
+                    <h3>AMA Computer University</h3>
+
+                    <p>
+                        Offers BSEMC with two majors covering digital illustration, 
+                        2D/3D animation, and game development using industry tools 
+                        like Unity and Blender. Explore their computing programs on 
+                        the AMA Education System Computing Programs page.  
+                    </p>
+
+                    <p class="school-location">
+                        📍 Luzon, Visayas, Mindanao
+                    </p>
+
+                    <a
+                        href="https://ama.edu.ph/computing/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="school-button">
+
+                        Visit Official Website
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- BukSU -->
+
+            <div class="school-card">
+
+                <div class="school-image">
+                    <img
+                        src="BukSU.jpg"
+                        alt="BukSU campus">
+                </div>
+
+                <div class="school-card-content">
+
+                    <span class="school-tag">Malaybalay City</span>
+
+                    <h3>Bukidnon State University</h3>
+
+                    <p>
+                        Offers Bachelor of Science in Entertainment 
+                        and Multimedia Computing specializations in Game 
+                        Development and Digital Animation Technology.  
+                    </p>
+
+                    <p class="school-location">
+                        📍 Malaybalay City, Bukidnon, Philippines
+                    </p>
+
+                    <a
+                        href="https://buksu.edu.ph/course/bsemc-dat/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="school-button">
+
+                        Visit Official Website
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- CIIT -->
+
+            <div class="school-card">
+
+                <div class="school-image">
+                    <img
+                        src="CIIT.jpg"
+                        alt="CIIT campus">
+                </div>
+
+                <div class="school-card-content">
+
+                    <span class="school-tag">Quezon City</span>
+
+                    <h3>CIIT College of Arts and Technology </h3>
+
+                    <p>
+                        Offers a 4-year trimester BSEMC program 
+                        specializing in Game Development using Unity 
+                        3D and Unreal Engine, paired with an 800-hour 
+                        internship and over 100 industry partners.  
+                    </p>
+
+                    <p class="school-location">
+                        📍 Quezon City, Metro Manila.
+                    </p>
+
+                    <a
+                        href="https://www.ciit.edu.ph/course/college-game-development/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="school-button">
+
+                        Visit Official Website
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- DLSL -->
+
+            <div class="school-card">
+
+                <div class="school-image">
+                    <img
+                        src="DLSL.jpg"
+                        alt="DLSL campus">
+                </div>
+
+                <div class="school-card-content">
+
+                    <span class="school-tag">Lipa City</span>
+
+                    <h3>De La Salle Lipa</h3>
+
+                    <p>
+                        Under its College of Information Technology 
+                        and Engineering, DLSL offers BSEMC with two 
+                        specialization tracks: Game Development and 
+                        Digital Animation. 
+                    </p>
+
+                    <p class="school-location">
+                        📍 Lipa City, Batangas.
+                    </p>
+
+                    <a
+                        href="https://www.dlsl.edu.ph/course/bsemc/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="school-button">
+
+                        Visit Official Website
+                    </a>
+
+                </div>
+
+            </div>            
+            
+            <!-- ESSU -->
+
+            <div class="school-card">
+
+                <div class="school-image">
+                    <img
+                        src="ESSU.jpg"
+                        alt="ESSU campus">
+                </div>
+
+                <div class="school-card-content">
+
+                    <span class="school-tag">Borongan City</span>
+
+                    <h3>Eastern Samar State University </h3>
+
+                    <p>
+                        Offered under the College of Computer Studies, 
+                        ESSU's BSEMC program specializes in Digital 
+                        Animation Technology for careers in 3D animation, 
+                        game development, and multimedia design.  
+                    </p>
+
+                    <p class="school-location">
+                        📍 Borongan City, Eastern Samar.
+                    </p>
+
+                    <a
+                        href="https://sample.essu.edu.ph/college-of-computer-studies/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="school-button">
+
+                        Visit Official Website
+                    </a>
+
+                </div>
+
+            </div>            
+            
+            <!-- HAU -->
+
+            <div class="school-card">
+
+                <div class="school-image">
+                    <img
+                        src="HAU.jpg"
+                        alt="HAU campus">
+                </div>
+
+                <div class="school-card-content">
+
+                    <span class="school-tag">Angeles City</span>
+
+                    <h3>Holy Angel University  </h3>
+
+                    <p>
+                        An 8-semester program under the School of 
+                        Computing specializing in Digital Animation, 
+                        covering the entire traditional and digital 
+                        animation production pipeline, illustration, 
+                        and graphic design. 
+                    </p>
+
+                    <p class="school-location">
+                        📍 Angeles City, Pampanga
+                    </p>
+
+                    <a
+                        href="https://www.hau.edu.ph/programs/school-of-computing/45"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="school-button">
+
+                        Visit Official Website
+                    </a>
+
+                </div>
+
+            </div> 
+
+            <!-- IA  -->
+
+            <div class="school-card">
+
+                <div class="school-image">
+                    <img
+                        src="IA.jpg"
+                        alt="IA campus">
+                </div>
+
+                <div class="school-card-content">
+
+                    <span class="school-tag">Makati City & Cebu City</span>
+
+                    <h3>iACADEMY</h3>
+
+                    <p>
+                        Known as the first school in the Philippines to offer 
+                        Game Development as a degree, its BSEMC program specializes 
+                        in Game Development (programming, AI, graphics, 
+                        and studio production pipelines).
+                    </p>
+
+                    <p class="school-location">
+                        📍 Makati City, Metro Manila & Cebu City
+                    </p>
+
+                    <a
+                        href="https://iacademy.edu.ph/programs/computing"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="school-button">
+
+                        Visit Official Website
+                    </a>
+
+                </div>
+
+            </div> 
+
+            <!-- JMC -->
+
+            <div class="school-card">
+
+                <div class="school-image">
+                    <img
+                        src="JMC.jpg"
+                        alt="JMC campus">
                 </div>
 
                 <div class="school-card-content">
 
                     <span class="school-tag">Davao City</span>
 
-                    <h3>Jose Maria College</h3>
+                    <h3>Jose Maria College Foundation, Inc.</h3>
 
                     <p>
-                        Offers a Bachelor of Science in Entertainment
-                        and Multimedia Computing, covering digital
-                        entertainment, game development, animation,
-                        and interactive media.
+                        Offers a 4-year onsite BS in Entertainment 
+                        and Multimedia Computing covering game development, 
+                        animation, VFX, and interactive media.
                     </p>
 
                     <p class="school-location">
-                        📍 Davao City, Philippines
+                        📍 Davao City, Davao del Sur, Philippines
                     </p>
 
                     <a
@@ -393,12 +686,54 @@
             </div>
 
 
-            <!-- SCHOOL 2 -->
+           <!-- MSEUF -->
 
             <div class="school-card">
 
                 <div class="school-image">
-                    <span>MCM</span>
+                    <img
+                        src="MSEUF.jpg"
+                        alt="MSEUF campus">
+                </div>
+
+                <div class="school-card-content">
+
+                    <span class="school-tag">Lucena City</span>
+
+                    <h3>Manuel S. Enverga University Foundation </h3>
+
+                    <p>
+                        Offers BSEMC with a specialization in Game Development, 
+                        featuring courses in game physics, AI in games, game 
+                        networking, augmented reality, and 2D/3D animation. 
+                    </p>
+
+                    <p class="school-location">
+                        📍 Lucena City, Quezon
+                    </p>
+
+                    <a
+                        href="https://mseuf.edu.ph/programs/lucena/bsemc-gd"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="school-button">
+
+                        Visit Official Website
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- MCM -->
+
+            <div class="school-card">
+
+                <div class="school-image">
+                    <img
+                        src="MCM.jpg"
+                        alt="MCM campus">
                 </div>
 
                 <div class="school-card-content">
@@ -408,13 +743,13 @@
                     <h3>Mapúa Malayan Colleges Mindanao</h3>
 
                     <p>
-                        Offers BSEMC specializing in Game Development,
-                        combining creative and technical skills
-                        for digital game production.
+                        Offers BSEMC specializing in Game Development 
+                        (covering game design, 3D art/animation, VFX, 
+                        VR, and UX). 
                     </p>
 
                     <p class="school-location">
-                        📍 Davao City, Philippines
+                        📍 Davao City, Davao del Sur, Philippines
                     </p>
 
                     <a
@@ -430,33 +765,35 @@
 
             </div>
 
-
-            <!-- SCHOOL 3 -->
+            <!-- UM -->
 
             <div class="school-card">
 
                 <div class="school-image">
-                    <span>UPH</span>
+                    <img
+                        src="UM.jpg"
+                        alt="UM campus">
                 </div>
 
                 <div class="school-card-content">
 
-                    <span class="school-tag">Roxas City</span>
+                    <span class="school-tag">Davao City</span>
 
-                    <h3>University of Perpetual Help System Laguna – Pueblo de Panay</h3>
+                    <h3>University of Mindanao </h3>
 
                     <p>
-                        Lists a BSEMC program focused on digital
-                        media, animation, game development,
-                        and interactive technologies.
+                        Offers BSEMC with two tracks: Game Development 
+                        and Digital Animation Technology, covering 
+                        Java/graphics programming, 2D/3D lighting, VFX, 
+                        sound engineering, and end-to-end production. 
                     </p>
 
                     <p class="school-location">
-                        📍 Pueblo de Panay, Roxas City, Philippines
+                        📍 Davao City, Davao del Sur, Philippines
                     </p>
 
                     <a
-                        href="https://pueblodepanay.uphsl.edu.ph/academic-programs/bachelor-of-science-in-entertainment-and-multimedia-computing/"
+                        href="https://umindanao.edu.ph/departments/CCE/BSEMC-GD"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="school-button">
@@ -469,219 +806,34 @@
             </div>
 
 
-            <!-- SCHOOL 4 -->
+            <!-- UDALTA -->
 
             <div class="school-card">
 
                 <div class="school-image">
-                    <span>UE</span>
+                    <img
+                        src="UDALTA.jpeg"
+                        alt="UDALTA campus">
                 </div>
 
                 <div class="school-card-content">
 
-                    <span class="school-tag">Manila</span>
+                    <span class="school-tag">Las Piñas & Calamba</span>
 
-                    <h3>University of the East</h3>
+                    <h3>University of Perpetual Help System DALTA  </h3>
 
                     <p>
-                        Offers BSEMC with specializations in
-                        Game Development and Digital Animation.
+                        Offers BSEMC under its College of Computer Studies, 
+                        equipping students with digital art setups, animation 
+                        tools, and multimedia computing skills. 
                     </p>
 
                     <p class="school-location">
-                        📍 Manila, Philippines
+                        📍 Las Piñas, Molino, & Calamba
                     </p>
 
                     <a
-                        href="https://www.ue.edu.ph/mla/ccss-curricular-offerings/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="school-button">
-
-                        Visit Official Website
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <!-- SCHOOL 5 -->
-
-            <div class="school-card">
-
-                <div class="school-image">
-                    <span>HAU</span>
-                </div>
-
-                <div class="school-card-content">
-
-                    <span class="school-tag">Angeles City</span>
-
-                    <h3>Holy Angel University</h3>
-
-                    <p>
-                        Offers BSEMC with an area of specialization
-                        in Digital Animation, focusing on multimedia
-                        and animation production.
-                    </p>
-
-                    <p class="school-location">
-                        📍 Angeles City, Pampanga, Philippines
-                    </p>
-
-                    <a
-                        href="https://www.hau.edu.ph/programs/SoC/pdf/BSEMC_programdescription.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="school-button">
-
-                        View Program Details
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <!-- SCHOOL 6 -->
-
-            <div class="school-card">
-
-                <div class="school-image">
-                    <span>SPCF</span>
-                </div>
-
-                <div class="school-card-content">
-
-                    <span class="school-tag">Angeles City</span>
-
-                    <h3>Systems Plus College Foundation</h3>
-
-                    <p>
-                        Lists BSEMC specializations in Digital
-                        Animation and Game Development.
-                    </p>
-
-                    <p class="school-location">
-                        📍 Angeles City, Pampanga, Philippines
-                    </p>
-
-                    <a
-                        href="https://www.spcf.edu.ph/academics/program/bsemc"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="school-button">
-
-                        Visit Official Website
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <!-- SCHOOL 7 -->
-
-            <div class="school-card">
-
-                <div class="school-image">
-                    <span>CIIT</span>
-                </div>
-
-                <div class="school-card-content">
-
-                    <span class="school-tag">Quezon City</span>
-
-                    <h3>CIIT Philippines</h3>
-
-                    <p>
-                        Offers BSEMC with specializations in
-                        Gamification and Design, and Game Programming.
-                    </p>
-
-                    <p class="school-location">
-                        📍 Quezon City, Philippines
-                    </p>
-
-                    <a
-                        href="https://www.ciit.edu.ph/course/college-game-development/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="school-button">
-
-                        Visit Official Website
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <!-- SCHOOL 8 -->
-
-            <div class="school-card">
-
-                <div class="school-image">
-                    <span>PCU</span>
-                </div>
-
-                <div class="school-card-content">
-
-                    <span class="school-tag">Manila</span>
-
-                    <h3>Philippine Christian University</h3>
-
-                    <p>
-                        Lists BSEMC with specialization in
-                        Digital Animation under its College
-                        of Informatics programs.
-                    </p>
-
-                    <p class="school-location">
-                        📍 Manila, Philippines
-                    </p>
-
-                    <a
-                        href="https://pcu.edu.ph/undergraduate-programs/college-of-informatics/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="school-button">
-
-                        Visit Official Website
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <!-- SCHOOL 9 -->
-
-            <div class="school-card">
-
-                <div class="school-image">
-                    <span>GC</span>
-                </div>
-
-                <div class="school-card-content">
-
-                    <span class="school-tag">Olongapo City</span>
-
-                    <h3>Gordon College</h3>
-
-                    <p>
-                        Offers a Bachelor of Science in Entertainment
-                        and Multimedia Computing program through
-                        its College of Computer Studies.
-                    </p>
-
-                    <p class="school-location">
-                        📍 Olongapo City, Philippines
-                    </p>
-
-                    <a
-                        href="https://gordoncollege.edu.ph/ccs/program-offerings/bsemc/"
+                        href="https://academia.umindanao.edu.ph/colleges/CCE/BSEMC-DAT"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="school-button">
@@ -694,7 +846,11 @@
             </div>
 
         </div>
+        
 
+        
+
+        <!-- End of .schools-grid -->
 
         <!-- =====================================
              4. INFORMATION NOTE

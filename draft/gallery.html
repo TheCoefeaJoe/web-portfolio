@@ -3,6 +3,7 @@
 <html lang="en">
 
 <head>
+    <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") === "dark" ? "dark" : "light");</script>
 
     <script>
     if (localStorage.getItem("theme") === "dark") {
@@ -13,7 +14,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Gallery | Why EMC?</title>
+    <title>Graduated in EMC | Why EMC?</title>
 
     <link rel="stylesheet" href="index.css">
 
@@ -252,6 +253,11 @@
         <nav class="navbar" id="navbar">
 
             <a href="index.html#home" class="nav-link">Home</a>
+            <a href="index.html#about" class="nav-link">BSEMC</a>
+            <a href="index.html#service" class="nav-link">Job Opportunities</a>
+            <a href="schools.html" class="nav-link">Apply EMC</a>
+            <a href="gallery.html" class="nav-link">Graduated</a>
+
             <a href="login_page.html" id="loginLink" class="login-link">
                 Sign In
             </a>
@@ -261,7 +267,16 @@
                 My Profile
             </a>
 
-        </nav>
+            </nav>
+
+            <!-- Dark Mode Button -->
+            <button
+                class="theme-toggle"
+                data-theme-toggle
+                type="button"
+                aria-label="Switch to dark mode">
+                🌙
+            </button>
 
     </header>
 
@@ -275,13 +290,12 @@
         <p class="eyebrow">WHY EMC? • PHOTO GALLERY</p>
 
         <h1>
-            Celebrating <span>Creativity</span>
+            Work's and Graduated in <span>EMC</span>
         </h1>
 
         <p>
-            Explore a collection of sample graduation moments,
-            creative achievements, and memorable experiences
-            inspired by the world of Entertainment and Multimedia Computing.
+            Explore a collection of people who have graduated from the Entertainment and Multimedia Computing 
+            (EMC) program and are now working in various creative fields.
         </p>
 
     </section>
@@ -295,11 +309,12 @@
 
         <div class="gallery-heading">
 
-            <h2>Graduation Highlights</h2>
+            <h2>People Who Graduated in EMC</h2>
 
             <p>
-                Every achievement represents dedication,
-                creativity, learning, and the journey toward success.
+                People who graduated in Entertainment and Multimedia Computing (EMC) that have work on a variety of creative projects, 
+                including digital media, animation, game design, and interactive experiences. Their work reflects a 
+                combination of technical skills, artistic expression, and innovative thinking.
             </p>
 
         </div>
@@ -536,5 +551,6 @@
 
     <script src="index.js"></script>
 
+    <script src="theme.js"></script>
 </body>
 </html>
