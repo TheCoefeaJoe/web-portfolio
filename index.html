@@ -25,8 +25,8 @@
     <header class="header">
 
         <!-- EDIT: Website Logo / Name -->
-        <a href="#home" class="logo">
-            Why    <span>EMC?</span>
+        <a href="#home" class="logo logo-image" aria-label="Why EMC? Home">
+            <img src="LOGO.png" alt="Why EMC? logo">
         </a>
 
         <!-- Navigation Links -->
@@ -76,75 +76,37 @@
     <!-- =====================================
         3.1 HERO SECTION / HOMEPAGE BANNER
     ====================================== -->
-    <section class="hero" id="home">
+    <section class="hero home-video-section" id="home">
 
-        <!-- LEFT SIDE: HERO TEXT -->
-        <div class="hero-content">
+        <!-- HOMEPAGE VIDEO: Replace your-homepage-video.mp4 with your video filename -->
+        <video class="home-video" autoplay muted loop playsinline preload="auto" aria-label="BSEMC promotional background video">
+            <source src="promotionalVideo.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
 
-            <p class="eyebrow">WELCOME TO Why EMC?</p>
+        <!-- Optional text overlay on top of the video -->
+        <div class="home-video-overlay">
+            <div class="hero-content">
+                <p class="eyebrow">WELCOME TO Why EMC?</p>
 
-            <h1>
-                <span>Draw.</span>
-                <span>Rig.</span>
-                <br>
-                Render.
-                Repeat.
-            </h1>
+                <h1>
+                    <span>Draw.</span>
+                    <span>Rig.</span>
+                    <br>
+                    Render.
+                    Repeat.
+                </h1>
 
-            <p class="hero-description">
-                The world where stories come to life and games are born.
-                <br>
-                Bachelor of Science in Entertainment and Multimedia Computing
-            </p>
+                <p class="hero-description">
+                    The world where stories come to life and games are born.
+                    <br>
+                    Bachelor of Science in Entertainment and Multimedia Computing
+                </p>
 
-            <div class="hero-buttons">
-
-                <a href="#BSEMC" class="primary-btn">
-                    Explore More
-                </a>
-
-                <a href="register_page.html"
-                class="secondary-btn"
-                id="registerLink">
-                    Create Account
-                </a>
-
+                <div class="hero-buttons">
+                    <a href="#BSEMC" class="primary-btn">Explore More</a>
+                </div>
             </div>
-
-        </div>
-
-        <!-- RIGHT SIDE: FULL-HEIGHT IMAGE SLIDESHOW -->
-        <div class="hero-visual">
-
-            <div class="hero-slideshow">
-
-                <!-- SLIDE 1 -->
-                <div class="slide active">
-                    <img src="bsemc-slide1.jpg"
-                        alt="Students creating digital artwork">
-                </div>
-
-                <!-- SLIDE 2 -->
-                <div class="slide">
-                    <img src="bsemc-slide2.jpg"
-                        alt="BSEMC students">
-                </div>
-
-                <!-- SLIDE 3 -->
-                <div class="slide">
-                    <img src="bsemc-slide3.jpg"
-                        alt="Students working in a computer laboratory">
-                </div>
-
-                <!-- SLIDE 4 -->
-                <div class="slide">
-                    <img src="bsemc-slide4.jpg"
-                        alt="Students working on digital media">
-                </div>
-
-
-            </div>
-
         </div>
 
     </section>
@@ -164,12 +126,6 @@
 
                 <!-- EDIT: Section Title -->
                 <h2>Understanding <span>BSEMC</span></h2>
-
-                <!-- MOBILE IMAGE: Appears below the heading -->
-                <div class="BSEMC-mobile-image">
-                    <img src="bsemc-about.jpg"
-                        alt="Entertainment and multimedia computing">
-                </div>
 
                 <!-- EDIT: Article Paragraph 1 -->
                 <p>
@@ -206,10 +162,27 @@
 
             </div>
 
-            <!-- DESKTOP IMAGE: Appears on the right -->
+            <!-- BSEMC IMAGE SLIDESHOW: Moved here from the homepage banner -->
             <div class="BSEMC-image">
-                <img src="bsemc-about.jpg"
-                    alt="Entertainment and multimedia computing">
+                <div class="hero-slideshow BSEMC-slideshow">
+
+                    <div class="slide active">
+                        <img src="bsemc-slide1.jpg" alt="Students creating digital artwork">
+                    </div>
+
+                    <div class="slide">
+                        <img src="bsemc-slide2.jpg" alt="BSEMC students">
+                    </div>
+
+                    <div class="slide">
+                        <img src="bsemc-slide3.jpg" alt="Students working in a computer laboratory">
+                    </div>
+
+                    <div class="slide">
+                        <img src="bsemc-slide4.jpg" alt="Students working on digital media">
+                    </div>
+
+                </div>
             </div>
 
         </div>
@@ -240,59 +213,76 @@
 
             </div>
 
-            <!-- opportunity / FEATURE CARDS -->
+            <!-- JOB OPPORTUNITY CARDS: click a card to read more -->
             <div class="services-container">
 
-                <!-- FEATURE 1 -->
-                <div class="service-card">
-                    <img src="game-developer.jpg"
-                        alt="Game Developer"
-                        class="job-image">
-
+                <button class="service-card" type="button"
+                    data-job="game-developer" aria-haspopup="dialog" aria-controls="jobModal">
+                    <img src="game-developer.jpg" alt="Game Developer" class="job-image">
                     <h3>Game Developer</h3>
-                    <p>
-                        Designs, develops, and programs video games for
-                        computers, mobile devices, and gaming consoles.
-                    </p>
-                </div>
+                    <p>Designs, develops, and programs video games for computers, mobile devices, and gaming consoles.</p>
+                    <span class="card-hint">Click to explore role <span aria-hidden="true">↗</span></span>
+                </button>
 
-                <!-- FEATURE 2 -->
-                <div class="service-card">
-                    <img src="animator.jpg"
-                        alt="Animator"
-                        class="job-image">
-
+                <button class="service-card" type="button"
+                    data-job="animator" aria-haspopup="dialog" aria-controls="jobModal">
+                    <img src="animator.jpg" alt="Animator" class="job-image">
                     <h3>Animator</h3>
-                    <p>
-                        Creates 2D and 3D animations for movies,
-                        television, advertisements, and video games.
-                    </p>
-                </div>
+                    <p>Creates 2D and 3D animations for movies, television, advertisements, and video games.</p>
+                    <span class="card-hint">Click to explore role <span aria-hidden="true">↗</span></span>
+                </button>
 
-                <!-- FEATURE 3 -->
-                <div class="service-card">
-                    <img src="graphic-designer.jpg"
-                        alt="Graphic Designer"
-                        class="job-image">
+                <button class="service-card" type="button"
+                    data-job="graphic-designer" aria-haspopup="dialog" aria-controls="jobModal">
+                    <img src="graphic-designer.jpg" alt="Graphic Designer" class="job-image">
                     <h3>Graphic Designer</h3>
-                    <p>
-                        Designs visual materials such as logos, posters, 
-                        advertisements, illustrations, and digital graphics.
-                    </p>
-                </div>
+                    <p>Designs visual materials such as logos, posters, advertisements, illustrations, and digital graphics.</p>
+                    <span class="card-hint">Click to explore role <span aria-hidden="true">↗</span></span>
+                </button>
 
-                <!-- FEATURE 4 -->
-                <div class="service-card">
-                    <img src="multimedia-artist.jpg"
-                        alt="Multimedia Artist"
-                        class="job-image">
+                <button class="service-card" type="button"
+                    data-job="multimedia-artist" aria-haspopup="dialog" aria-controls="jobModal">
+                    <img src="multimedia-artist.jpg" alt="Multimedia Artist" class="job-image">
                     <h3>Multimedia Artist</h3>
-                    <p>
-                        Produces digital content by combining images, videos, 
-                        animations, audio, and other multimedia elements.
-                    </p>
-                </div>
+                    <p>Produces digital content by combining images, videos, animations, audio, and other multimedia elements.</p>
+                    <span class="card-hint">Click to explore role <span aria-hidden="true">↗</span></span>
+                </button>
 
+            </div>
+
+            <!-- One reusable popup; its content changes based on the selected card. -->
+            <div class="job-modal" id="jobModal" aria-hidden="true">
+                <div class="job-modal-backdrop" data-close-job-modal></div>
+                <section class="job-modal-panel" role="dialog" aria-modal="true"
+                    aria-labelledby="jobModalTitle" aria-describedby="jobModalDescription">
+                    <button class="job-modal-close" type="button" aria-label="Close dialog"
+                        data-close-job-modal>&times;</button>
+                    <p class="job-modal-eyebrow">CAREER OVERVIEW</p>
+                    <h2 id="jobModalTitle">Career title</h2>
+                    <p id="jobModalDescription" class="job-modal-intro"></p>
+
+                    <div class="job-modal-grid">
+                        <div>
+                            <h3>Possible Job Roles</h3>
+                            <ul id="jobResponsibilities"></ul>
+                        </div>
+                        <div>
+                            <h3>Useful skills</h3>
+                            <ul id="jobSkills"></ul>
+                        </div>
+                    </div>
+
+                    <div class="job-modal-bottom">
+                        <h3>Where to look for jobs</h3>
+                        <p>Explore job boards, company career pages, creative studios, game studios, and professional communities.</p>
+                        <div class="job-source-links">
+                            <!-- Add your preferred job-site URLs to the href attributes below. -->
+                            <a href="http://kalibrr.com/" class="job-source-link">Kalibrr</a>
+                            <a href="http://jobstreet.com.ph/" class="job-source-link">JobStreet</a>
+                            <a href="http://linkedin.com/" class="job-source-link">LinkedIn</a>
+                        </div>
+                    </div>
+                </section>
             </div>
 
         </section>

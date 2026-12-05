@@ -111,10 +111,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* =====================================
-       4. HERO AUTOMATIC SLIDESHOW
+       4. BSEMC SECTION AUTOMATIC SLIDESHOW
     ====================================== */
 
-    const slides = document.querySelectorAll(".hero-slideshow .slide");
+    const slides = document.querySelectorAll(".BSEMC-slideshow .slide");
 
     const indicators = document.querySelectorAll(
         ".slide-indicators .indicator"
@@ -132,7 +132,7 @@ document.addEventListener("DOMContentLoaded", function () {
             indicator.classList.remove("active");
         });
 
-        slides[index].classList.add("active");
+        if (slides[index]) slides[index].classList.add("active");
 
         if (indicators[index]) {
             indicators[index].classList.add("active");
@@ -152,7 +152,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         showSlide(currentSlide);
 
-        // Change image every 4 seconds.
+        // Change BSEMC slideshow image every 4 seconds.
         window.setInterval(nextSlide, 4000);
 
     }
@@ -201,4 +201,150 @@ const bsemcNavLink = document.querySelector(
         });
 
     }
+});
+
+
+/* =====================================
+   7. JOB OPPORTUNITY CARD POPUPS
+===================================== */
+document.addEventListener("DOMContentLoaded", function () {
+    const jobDetails = {
+        "game-developer": {
+            title: "Game Developer",
+            description: "BSEMC graduates can apply their technical and creative skills to design, develop, and produce interactive video games. They can create game mechanics, program characters, build virtual environments, design levels, develop animations, and implement interactive features using game development technologies.",
+            responsibilities: [
+                "Gameplay Programmer",
+                "Game Designer",
+                "Level Designer",
+                "Game Developer",
+                "Game Tester / QA Tester",
+                "Technical Artist",
+                "Game UI Designer"
+            ],
+            skills: [
+                "Programming fundamentals and problem-solving",
+                "Game engines such as Unity or Unreal Engine",
+                "Debugging and logical thinking",
+                "Teamwork and creative design"
+            ]
+        },
+        "animator": {
+            title: "Animator",
+            description: "BSEMC graduates understand game engines, 3D pipelines, rigging mechanics, and technical art, making them valuable to both animation studios and game development companies.",
+            responsibilities: [
+                "2D Animator",
+                "3D Animator",
+                "Character Animator",
+                "Storyboard Artist",
+                "Motion Graphics Animator",
+                "Rigging Artist",
+                "Visual Effects (VFX) Artist"
+            ],
+            skills: [
+                "Drawing, timing, and visual storytelling",
+                "2D or 3D animation software",
+                "Observation and attention to detail",
+                "Patience, creativity, and communication"
+            ]
+        },
+        "graphic-designer": {
+            title: "Graphic Designer",
+            description: "BSEMC graduates bring UI/UX design, web layout logic, and interactive asset creation to traditional graphic design, allowing them to design not just for print and social media, but also for apps, websites, and video game interfaces.",
+            responsibilities: [
+                "Graphic Designer",
+                "Brand Identity Designer",
+                "Layout Artist",
+                "Advertising Designer",
+                "Social Media Designer",
+                "UI Designer",
+                "Digital Illustrator"
+            ],
+            skills: [
+                "Typography, color, and layout principles",
+                "Illustration and image-editing tools",
+                "Visual communication and creativity",
+                "Portfolio development and client communication"
+            ]
+        },
+        "multimedia-artist": {
+            title: "Multimedia Artist",
+            description: "BSEMC blends computing with creative media, graduates go beyond standard video editing, they can handle interactive media, motion graphics, basic VFX, AR/VR assets, and web/app multimedia integration.",
+            responsibilities: [
+                "Multimedia Artist",
+                "Multimedia Designer",
+                "Video Editor",
+                "Motion Graphics Designer",
+                "Digital Content Creator",
+                "VFX Artist",
+                "Digital Media Producer"
+            ],
+            skills: [
+                "Video, audio, and image editing",
+                "Motion graphics and digital illustration",
+                "Creative storytelling and composition",
+                "Adaptability and project organization"
+            ]
+        }
+    };
+
+    const modal = document.getElementById("jobModal");
+    const title = document.getElementById("jobModalTitle");
+    const description = document.getElementById("jobModalDescription");
+    const responsibilities = document.getElementById("jobResponsibilities");
+    const skills = document.getElementById("jobSkills");
+    const cards = document.querySelectorAll(".service-card[data-job]");
+    let lastFocusedCard = null;
+
+    if (!modal || !title || !description || !responsibilities || !skills) return;
+
+    function fillList(element, items) {
+        element.replaceChildren();
+        items.forEach(function (item) {
+            const li = document.createElement("li");
+            li.textContent = item;
+            element.appendChild(li);
+        });
+    }
+
+    function openJobModal(jobKey, card) {
+        const details = jobDetails[jobKey];
+        if (!details) return;
+
+        lastFocusedCard = card || document.activeElement;
+        title.textContent = details.title;
+        description.textContent = details.description;
+        fillList(responsibilities, details.responsibilities);
+        fillList(skills, details.skills);
+
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.documentElement.classList.add("modal-open");
+
+        const closeButton = modal.querySelector(".job-modal-close");
+        if (closeButton) closeButton.focus();
+    }
+
+    function closeJobModal() {
+        if (!modal.classList.contains("is-open")) return;
+
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.documentElement.classList.remove("modal-open");
+
+        if (lastFocusedCard) lastFocusedCard.focus();
+    }
+
+    cards.forEach(function (card) {
+        card.addEventListener("click", function () {
+            openJobModal(card.dataset.job, card);
+        });
+    });
+
+    modal.querySelectorAll("[data-close-job-modal]").forEach(function (control) {
+        control.addEventListener("click", closeJobModal);
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeJobModal();
+    });
 });

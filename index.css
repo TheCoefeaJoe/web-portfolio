@@ -335,7 +335,7 @@ a {
 }
 
 .section-heading > p:last-child {
-    color: var(--muted-color);
+    color: var(--text-color);
 }
 
 
@@ -380,7 +380,7 @@ a {
 }
 
 .BSEMC-content p:not(.BSEMC-label) {
-    color: var(--muted-color);
+    color: var(--text-color);
     font-size: 15px;
     line-height: 1.9;
     margin-bottom: 18px;
@@ -496,7 +496,7 @@ a {
 }
 
 .contact-content > p:not(.eyebrow) {
-    color: var(--muted-color);
+    color: var(--text-color);
     margin-bottom: 25px;
 }
 
@@ -1033,4 +1033,620 @@ html[data-theme="dark"] .footer {
         order: 3;
         flex-shrink: 0;
     }
+}
+
+/* =========================================
+   13. HOMEPAGE VIDEO + BSEMC SLIDESHOW LAYOUT
+   ========================================= */
+
+/* The #home section is now a video area. */
+.home-video-section {
+    min-height: 85vh;
+    height: 85vh;
+    padding: 0;
+    display: block;
+    position: relative;
+    overflow: hidden;
+    background: #101827;
+}
+
+.home-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #101827;
+}
+
+.home-video-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        rgba(16, 24, 39, 0.82) 0%,
+        rgba(16, 24, 39, 0.55) 48%,
+        rgba(16, 24, 39, 0.12) 100%
+    );
+}
+
+.home-video-overlay .hero-content {
+    width: 60%;
+    max-width: 700px;
+    padding: 60px 0;
+    pointer-events: auto;
+}
+
+.home-video-overlay .hero h1,
+.home-video-overlay h1 {
+    color: #FFFFFF;
+}
+
+.home-video-overlay .hero-description {
+    color: #E5EDF7;
+}
+
+.home-video-overlay .eyebrow {
+    color: var(--orange);
+}
+
+.home-video-overlay .secondary-btn {
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+}
+
+
+/* Remove the gradient overlay from the BSEMC slideshow photos. */
+.BSEMC-slideshow::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* Slideshow now lives in the right column of Understanding BSEMC. */
+.BSEMC-image {
+    display: block;
+    width: 100%;
+    height: 447px;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 0;
+    transform: translateY(0);
+}
+
+.BSEMC-slideshow {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--hero-background);
+    border: none;
+    border-radius: 0;
+    box-shadow: 0 10px 30px rgba(36, 85, 138, 0.12);
+}
+
+.BSEMC-slideshow .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.85;
+}
+
+/* Remove the old mobile-only duplicate image; keep the slideshow visible. */
+.BSEMC-mobile-image {
+    display: none !important;
+}
+
+@media (max-width: 850px) {
+    .home-video-section {
+        height: 70vh;
+        min-height: 520px;
+    }
+
+    .home-video-overlay {
+        justify-content: center;
+        text-align: center;
+        padding: 35px 5%;
+        background: rgba(16, 24, 39, 0.55);
+    }
+
+    .home-video-overlay .hero-content {
+        width: 100%;
+        padding: 25px 0;
+    }
+
+    .home-video-overlay .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .home-video-overlay .hero-buttons {
+        justify-content: center;
+    }
+
+    .BSEMC-image {
+        display: block;
+        width: 100%;
+        height: 350px;
+        margin-top: 25px;
+    }
+}
+
+@media (max-width: 650px) {
+    .home-video-section {
+        height: 62vh;
+        min-height: 460px;
+    }
+
+    .home-video-overlay h1 {
+        font-size: 39px;
+    }
+
+    .BSEMC-image {
+        height: 280px;
+    }
+}
+
+/* Keep slideshow images correctly fitted inside their new container. */
+.BSEMC-image img,
+.BSEMC-slideshow .slide img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transform: none;
+}
+
+
+/* =========================================
+   14. FINAL VIDEO / SLIDESHOW FIXES
+   - No gradients or pseudo overlays on #home
+   - No gradient transition on BSEMC slideshow
+   - Mobile order: heading, slideshow, article
+========================================= */
+
+/* Keep the video section in its own stable stacking context while scrolling. */
+#home.home-video-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #101827;
+}
+
+#home.home-video-section::before,
+#home.home-video-section::after,
+#home .home-video::before,
+#home .home-video::after,
+#home .home-video-overlay::before,
+#home .home-video-overlay::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* The video itself is the only background layer. */
+#home .home-video {
+    z-index: 0;
+    display: block;
+    pointer-events: none;
+}
+
+#home .home-video-overlay {
+    z-index: 1;
+    background: transparent !important;
+    background-image: none !important;
+}
+
+/* Disable the old slideshow gradient rules, including the mobile version. */
+.hero-slideshow::before,
+.hero-slideshow::after,
+.BSEMC-slideshow::before,
+.BSEMC-slideshow::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+}
+
+/* Make sure slides and images do not inherit an overlay or blend effect. */
+.BSEMC-slideshow,
+.BSEMC-slideshow .slide,
+.BSEMC-slideshow .slide img {
+    background-image: none !important;
+    mix-blend-mode: normal;
+}
+
+/* Mobile/tablet: place the slideshow directly below "Understanding BSEMC"
+   and before the article paragraphs. */
+@media (max-width: 850px) {
+    .BSEMC-container {
+        display: flex !important;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0 !important;
+    }
+
+    /* Let the heading and paragraphs participate in the container's flex order. */
+    .BSEMC-content {
+        display: contents !important;
+    }
+
+    .BSEMC-label {
+        order: 1;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .BSEMC-content h2 {
+        order: 2;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .BSEMC-image {
+        order: 3;
+        display: block !important;
+        width: 100%;
+        height: 350px;
+        margin: 0 0 25px;
+        transform: none !important;
+    }
+
+    .BSEMC-content p:not(.BSEMC-label) {
+        order: 4;
+        width: 100%;
+    }
+
+    .BSEMC-slideshow {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+@media (max-width: 650px) {
+    .BSEMC-image {
+        height: 280px;
+    }
+}
+
+
+/* =========================================
+   15. CLICKABLE JOB CARDS + CAREER POPUP
+========================================= */
+.service-card {
+    width: 100%;
+    min-width: 0;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.service-card:focus-visible {
+    outline: 3px solid var(--primary-blue);
+    outline-offset: 4px;
+}
+
+.card-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 14px;
+    color: var(--dark-blue);
+    font-size: 12px;
+    font-weight: 700;
+    opacity: .8;
+}
+
+.service-card:hover .card-hint {
+    color: var(--orange);
+    opacity: 1;
+}
+
+.job-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .25s ease, visibility .25s ease;
+}
+
+.job-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.job-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 20, 36, .68);
+    backdrop-filter: blur(5px);
+}
+
+.job-modal-panel {
+    position: relative;
+    z-index: 1;
+    width: min(720px, 100%);
+    max-height: min(86vh, 850px);
+    overflow-y: auto;
+    padding: clamp(24px, 4vw, 38px);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    background: var(--surface-color);
+    color: var(--text-color);
+    box-shadow: 0 24px 80px rgba(5, 20, 40, .28);
+    transform: translateY(16px) scale(.985);
+    transition: transform .25s ease;
+}
+
+.job-modal.is-open .job-modal-panel {
+    transform: translateY(0) scale(1);
+}
+
+.job-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--soft-blue);
+    color: var(--dark-blue);
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.job-modal-eyebrow {
+    margin: 0 48px 8px 0;
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.job-modal-panel h2 {
+    margin: 0 45px 12px 0;
+    color: var(--dark-blue);
+    font-size: clamp(26px, 4vw, 34px);
+    line-height: 1.2;
+}
+
+.job-modal-intro {
+    color: var(--muted-color);
+    line-height: 1.8;
+}
+
+.job-modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin: 25px 0;
+}
+
+.job-modal-grid h3,
+.job-modal-bottom h3 {
+    margin-bottom: 10px;
+    color: var(--dark-blue);
+    font-size: 16px;
+}
+
+.job-modal-grid ul {
+    padding-left: 20px;
+    color: var(--muted-color);
+}
+
+.job-modal-grid li {
+    margin-bottom: 8px;
+    line-height: 1.6;
+}
+
+.job-modal-bottom {
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--bg-color);
+}
+
+.job-modal-bottom > p {
+    color: var(--muted-color);
+    font-size: 14px;
+}
+
+.job-source-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.job-source-link {
+    display: inline-flex;
+    padding: 9px 13px;
+    border: 1px solid var(--primary-blue);
+    border-radius: 8px;
+    color: var(--dark-blue);
+    font-size: 13px;
+    font-weight: 700;
+    transition: background .2s ease, color .2s ease;
+}
+
+.job-source-link:hover {
+    background: var(--dark-blue);
+    color: #fff;
+}
+
+.job-link-note {
+    margin-top: 12px;
+    font-size: 11px !important;
+}
+
+html.modal-open,
+html.modal-open body {
+    overflow: hidden;
+}
+
+@media (max-width: 650px) {
+    .job-modal {
+        padding: 12px;
+    }
+
+    .job-modal-panel {
+        max-height: 92vh;
+        border-radius: 16px;
+    }
+
+    .job-modal-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .job-modal,
+    .job-modal-panel {
+        transition: none !important;
+    }
+}
+
+
+/* =========================================
+   BRAND LOGO IMAGE
+   ========================================= */
+.header {
+    min-height: 88px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.header .logo.logo-image {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    width: 150px;
+    height: 76px;
+    overflow: visible;
+    text-decoration: none;
+}
+
+.header .logo.logo-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: left center;
+}
+
+@media (max-width: 850px) {
+    .header {
+        min-height: 76px;
+        padding-top: 4px;
+        padding-bottom: 4px;
+    }
+
+    .header .logo.logo-image {
+        width: 125px;
+        height: 66px;
+    }
+}
+
+@media (max-width: 420px) {
+    .header .logo.logo-image {
+        width: 112px;
+        height: 60px;
+    }
+}
+
+
+/* =========================================
+   16. CUSTOM SCROLL UI FOR CAREER POPUP
+   ========================================= */
+.job-modal-panel {
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-blue) var(--soft-blue);
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+}
+
+.job-modal-panel::-webkit-scrollbar {
+    width: 10px;
+}
+
+.job-modal-panel::-webkit-scrollbar-track {
+    margin: 14px 0;
+    border-radius: 999px;
+    background: var(--soft-blue);
+}
+
+.job-modal-panel::-webkit-scrollbar-thumb {
+    border: 2px solid var(--surface-color);
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--primary-blue), var(--dark-blue));
+}
+
+.job-modal-panel::-webkit-scrollbar-thumb:hover {
+    background: var(--orange);
+}
+
+.job-modal-panel::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+
+/* =========================================
+   17. SUBTLE VECTOR DOODLE BACKGROUND
+   ========================================= */
+
+/* Keep the doodle artwork at exactly the same scale and position
+   in both light and dark modes. Only the blending changes by theme. */
+.BSEMC-section {
+    background-color: var(--surface-color);
+    background-image: url("doodle-pattern.svg");
+    background-repeat: no-repeat;
+    background-size: 1920px 1920px;
+    background-position: center top;
+    background-blend-mode: multiply;
+}
+
+/* Dark mode uses the same image size and position as light mode. */
+html[data-theme="dark"] .BSEMC-section {
+    background-color: var(--surface-color);
+    background-image: url("doodle-pattern.svg");
+    background-size: 1920px 1920px;
+    background-position: center top;
+    background-repeat: no-repeat;
+
+    /* Normal blending keeps the SVG strokes visible in dark mode. */
+    background-blend-mode: normal;
+}
+
+@media (max-width: 650px) {
+    .BSEMC-section,
+    html[data-theme="dark"] .BSEMC-section {
+        background-size: 1920px 1920px;
+        background-position: center top;
+    }
+}
+
+
+/* Final safeguard: preserve the doodle background in dark mode. */
+html[data-theme="dark"] .BSEMC-section {
+    background-image: url("doodle-pattern.svg") !important;
+    background-repeat: no-repeat !important;
+    background-size: 1920px 1920px !important;
+    background-position: center top !important;
+    background-blend-mode: multiply !important;
 }
